@@ -1,38 +1,46 @@
-from django.db import models
+class Pratique(models.Model):
+    class Categorie(models.TextChoices):
+        SALUTATIONS = 'salutations', 'Salutations'
+        REPAS = 'repas', 'Repas'
+        TENUE = 'tenue', 'Tenue'
+        MARCHES = 'marches', 'Marchés'
+        RESPECT = 'respect', 'Respect des aînés'
+        SACRE = 'sacre', 'Lieux sacrés'
 
-
-class Region(models.Model):
-    nom = models.CharField(max_length=80, unique=True)
-    slug = models.SlugField(unique=True)
-    description = models.TextField(blank=True)
+    titre = models.CharField(max_length=140)
+    categorie = models.CharField(max_length=20, choices=Categorie.choices)
+    a_faire = models.TextField(blank=True)
+    a_eviter = models.TextField(blank=True)
+    region = models.ForeignKey(
+        Region, null=True, blank=True, on_delete=models.SET_NULL, related_name='pratiques'
+    )
+    lieu = models.ForeignKey(
+        Lieu, null=True, blank=True, on_delete=models.SET_NULL, related_name='pratiques'
+    )
+    valide = models.BooleanField(default=False, help_text='Vérifié avec une source locale')
 
     class Meta:
-        ordering = ['nom']
+        verbose_name_plural = 'pratiques'
 
     def __str__(self):
-        return self.nom
+        return self.titre
 
 
-class Lieu(models.Model):
-    class Categorie(models.TextChoices):
-        NATURE = 'nature', 'Nature'
-        VILLE = 'ville', 'Ville'
-        CULTUREL = 'culturel', 'Site culturel'
-        MARCHE = 'marche', 'Marché'
-
+class Fete(models.Model):
     nom = models.CharField(max_length=120)
-    slug = models.SlugField(unique=True)
-    region = models.ForeignKey(Region, on_delete=models.PROTECT, related_name='lieux')
-    categorie = models.CharField(max_length=20, choices=Categorie.choices)
-    description_paysage = models.TextField(blank=True)
-    infos_pratiques = models.TextField(blank=True)
-    latitude = models.FloatField(null=True, blank=True)
-    longitude = models.FloatField(null=True, blank=True)
-    image_url = models.URLField(blank=True)
+    peuple = models.CharField(max_length=80, blank=True)
+    periode = models.CharField(max_length=120, blank=True)
+    description = models.TextField(blank=True)
+    region = models.ForeignKey(
+        Region, null=True, blank=True, on_delete=models.SET_NULL, related_name='fetes'
+    )
+    lieu = models.ForeignKey(
+        Lieu, null=True, blank=True, on_delete=models.SET_NULL, related_name='fetes'
+    )
+    valide = models.BooleanField(default=False)
 
     class Meta:
-        ordering = ['nom']
-        verbose_name_plural = 'lieux'
+        verbose_name_plural = 'fêtes'
 
     def __str__(self):
         return self.nom

@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Region, Lieu
+from .models import Region, Lieu, Pratique, Fete
 
 
 @admin.register(Region)
@@ -14,3 +14,17 @@ class LieuAdmin(admin.ModelAdmin):
     list_filter = ('region', 'categorie')
     search_fields = ('nom',)
     prepopulated_fields = {'slug': ('nom',)}
+
+
+@admin.register(Pratique)
+class PratiqueAdmin(admin.ModelAdmin):
+    list_display = ('titre', 'categorie', 'lieu', 'region', 'valide')
+    list_filter = ('categorie', 'valide')
+    search_fields = ('titre',)
+
+
+@admin.register(Fete)
+class FeteAdmin(admin.ModelAdmin):
+    list_display = ('nom', 'peuple', 'periode', 'valide')
+    list_filter = ('valide',)
+    search_fields = ('nom', 'peuple')
