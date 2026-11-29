@@ -2,14 +2,8 @@ import { Suspense } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { apiGet } from '@/lib/api';
+import Etiquette from '@/components/Etiquette'
 
-function Etiquette({ children }) {
-  return (
-    <span className="rounded-full bg-[#F3E7C4] px-3 py-1 text-xs font-semibold text-[#5B4300]">
-      {children}
-    </span>
-  );
-}
 
 async function Fiche({ params }) {
   const { slug } = await params;
