@@ -84,3 +84,32 @@ class Fete(models.Model):
 
     def __str__(self):
         return self.nom
+
+
+class Expression(models.Model):
+    class Langue(models.TextChoices):
+        EWE = 'ewe', 'Éwé'
+        KABYE = 'kabye', 'Kabyè'
+        MINA = 'mina', 'Mina'
+
+    langue = models.CharField(max_length=10, choices=Langue.choices)
+    texte = models.CharField(max_length=200)
+    traduction = models.CharField(max_length=200)
+    valide = models.BooleanField(default=False, help_text='Validé par un locuteur')
+
+    def __str__(self):
+        return f'{self.texte} ({self.get_langue_display()})'
+
+
+class Plat(models.Model):
+    nom = models.CharField(max_length=120)
+    description = models.TextField(blank=True)
+    region = models.ForeignKey(
+        Region, null=True, blank=True, on_delete=models.SET_NULL, related_name='plats'
+    )
+
+    class Meta:
+        verbose_name_plural = 'plats'
+
+    def __str__(self):
+        return self.nom

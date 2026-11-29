@@ -6,5 +6,7 @@ router.register('regions', views.RegionViewSet)
 router.register('lieux', views.LieuViewSet)
 router.register('pratiques', views.PratiqueViewSet)
 router.register('fetes', views.FeteViewSet)
+router.register('expressions', views.ExpressionViewSet)
+router.register('plats', views.PlatViewSet)
 
 urlpatterns = router.urls

@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Region, Lieu, Pratique, Fete
+from .models import Region, Lieu, Pratique, Fete, Expression, Plat
 
 
 @admin.register(Region)
@@ -28,3 +28,17 @@ class FeteAdmin(admin.ModelAdmin):
     list_display = ('nom', 'peuple', 'periode', 'valide')
     list_filter = ('valide',)
     search_fields = ('nom', 'peuple')
+
+
+@admin.register(Expression)
+class ExpressionAdmin(admin.ModelAdmin):
+    list_display = ('texte', 'traduction', 'langue', 'valide')
+    list_filter = ('langue', 'valide')
+    search_fields = ('texte', 'traduction')
+
+
+@admin.register(Plat)
+class PlatAdmin(admin.ModelAdmin):
+    list_display = ('nom', 'region')
+    list_filter = ('region',)
+    search_fields = ('nom',)

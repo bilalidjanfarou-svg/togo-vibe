@@ -1,8 +1,8 @@
 from rest_framework import viewsets
-from .models import Region, Lieu, Pratique, Fete
+from .models import Region, Lieu, Pratique, Fete, Expression, Plat
 from .serializers import (
     RegionSerializer, LieuSerializer, LieuDetailSerializer,
-    PratiqueSerializer, FeteSerializer,
+    PratiqueSerializer, FeteSerializer, ExpressionSerializer, PlatSerializer,
 )
 
 
@@ -36,3 +36,17 @@ class FeteViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = FeteSerializer
     filterset_fields = ['region__slug', 'lieu__slug']
     search_fields = ['nom', 'peuple']
+
+
+class ExpressionViewSet(viewsets.ReadOnlyModelViewSet):
+    queryset = Expression.objects.all()
+    serializer_class = ExpressionSerializer
+    filterset_fields = ['langue']
+    search_fields = ['texte', 'traduction']
+
+
+class PlatViewSet(viewsets.ReadOnlyModelViewSet):
+    queryset = Plat.objects.all()
+    serializer_class = PlatSerializer
+    filterset_fields = ['region__slug']
+    search_fields = ['nom']
