@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Togo Vibe
 
-## Getting Started
+Explorez le paysage et la culture du Togo. Chaque lieu visité vient avec les
+pratiques et coutumes des Togolais, pour que le visiteur voyage en comprenant.
 
-First, run the development server:
+## Fonctionnalités
+
+- **Carte interactive** des lieux (Leaflet / OpenStreetMap)
+- **Fiches de lieux** avec paysage, pratiques locales et fêtes liées
+- **Guide des usages** par catégorie (salutations, repas, tenue, marchés...)
+- **Fêtes et langues** : calendrier et mini-lexique (éwé, kabyè, mina)
+- **Mode « Je viens d'arriver »** : mini-guide de bienvenue selon le point d'entrée
+
+## Stack
+
+- **Backend** : Django, Django REST Framework, django-filter, SQLite (développement)
+- **Frontend** : Next.js (App Router), Tailwind CSS, react-leaflet
+
+## Structure
+
+- `backend/` : API REST en lecture seule + admin Django
+- `frontend/` : site Next.js
+
+## Lancer le projet
+
+### Backend
+
+```bash
+cd backend
+python -m venv venv
+source venv/bin/activate        # Windows : venv\Scripts\activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py seed_demo
+python manage.py createsuperuser
+python manage.py runserver
+```
+
+API : http://127.0.0.1:8000/api/ · Admin : http://127.0.0.1:8000/admin/
+
+### Frontend
+
+```bash
+cd frontend
+npm install
+```
+
+Crée `frontend/.env.local` :
+
+```
+NEXT_PUBLIC_API_URL=http://127.0.0.1:8000/api
+```
+
+Puis :
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Site : http://localhost:3000
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Tests
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+cd backend
+python manage.py test
+```
 
-## Learn More
+## Contenu culturel
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Le contenu (pratiques, fêtes, expressions) doit être vérifié avec des sources
+locales. Chaque élément a un champ `valide` : tant qu'il n'est pas coché, le
+site affiche « À valider ».
