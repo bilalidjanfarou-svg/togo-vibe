@@ -40,6 +40,12 @@ export default function Home() {
           >
           Explorer les lieux
         </Link>
+        <Link
+          href="/carte"
+          className="ml-3 mt-6 inline-block rounded-lg border-2 border-[#0F3D2E] px-5 py-3 font-semibold text-[#0F3D2E]"
+>
+          Voir la carte
+        </Link>
         <h2 className="mt-12 text-2xl font-semibold text-[#0F3D2E]">
           Cinq régions, cinq visages
         </h2>
