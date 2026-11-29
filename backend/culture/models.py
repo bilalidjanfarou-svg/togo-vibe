@@ -113,3 +113,24 @@ class Plat(models.Model):
 
     def __str__(self):
         return self.nom
+
+class PointEntree(models.Model):
+    class Type(models.TextChoices):
+        AEROPORT = 'aeroport', 'Aéroport'
+        FRONTIERE = 'frontiere', 'Frontière terrestre'
+        PORT = 'port', 'Port'
+
+    nom = models.CharField(max_length=120)
+    slug = models.SlugField(unique=True)
+    type = models.CharField(max_length=20, choices=Type.choices)
+    message_bienvenue = models.TextField(blank=True)
+    pratiques = models.ManyToManyField(Pratique, blank=True, related_name='points_entree')
+    expressions = models.ManyToManyField(Expression, blank=True, related_name='points_entree')
+    lieux_proches = models.ManyToManyField(Lieu, blank=True, related_name='points_entree')
+
+    class Meta:
+        verbose_name = "point d’entrée"
+        verbose_name_plural = "points d’entrée"
+
+    def __str__(self):
+        return self.nom

@@ -1,8 +1,9 @@
 from rest_framework import viewsets
-from .models import Region, Lieu, Pratique, Fete, Expression, Plat
+from .models import Region, Lieu, Pratique, Fete, Expression, Plat, PointEntree
 from .serializers import (
     RegionSerializer, LieuSerializer, LieuDetailSerializer,
     PratiqueSerializer, FeteSerializer, ExpressionSerializer, PlatSerializer,
+    PointEntreeSerializer, PointEntreeDetailSerializer,
 )
 
 
@@ -50,3 +51,15 @@ class PlatViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = PlatSerializer
     filterset_fields = ['region__slug']
     search_fields = ['nom']
+
+class PointEntreeViewSet(viewsets.ReadOnlyModelViewSet):
+    queryset = PointEntree.objects.prefetch_related(
+        'pratiques', 'expressions', 'lieux_proches__region'
+    )
+    lookup_field = 'slug'
+    filterset_fields = ['type']
+
+    def get_serializer_class(self):
+        if self.action == 'retrieve':
+            return PointEntreeDetailSerializer
+        return PointEntreeSerializer

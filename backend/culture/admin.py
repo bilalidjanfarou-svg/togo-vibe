@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Region, Lieu, Pratique, Fete, Expression, Plat
+from .models import Region, Lieu, Pratique, Fete, Expression, Plat, PointEntree
 
 
 @admin.register(Region)
@@ -42,3 +42,10 @@ class PlatAdmin(admin.ModelAdmin):
     list_display = ('nom', 'region')
     list_filter = ('region',)
     search_fields = ('nom',)
+
+@admin.register(PointEntree)
+class PointEntreeAdmin(admin.ModelAdmin):
+    list_display = ('nom', 'type')
+    list_filter = ('type',)
+    prepopulated_fields = {'slug': ('nom',)}
+    filter_horizontal = ('pratiques', 'expressions', 'lieux_proches')

@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Region, Lieu, Pratique, Fete, Expression, Plat
+from .models import Region, Lieu, Pratique, Fete, Expression, Plat, PointEntree
 
 
 class RegionSerializer(serializers.ModelSerializer):
@@ -48,3 +48,21 @@ class PlatSerializer(serializers.ModelSerializer):
     class Meta:
         model = Plat
         fields = '__all__'
+
+class PointEntreeSerializer(serializers.ModelSerializer):
+    type_label = serializers.CharField(source='get_type_display', read_only=True)
+
+    class Meta:
+        model = PointEntree
+        fields = ['id', 'nom', 'slug', 'type', 'type_label', 'message_bienvenue']
+
+
+class PointEntreeDetailSerializer(PointEntreeSerializer):
+    pratiques = PratiqueSerializer(many=True, read_only=True)
+    expressions = ExpressionSerializer(many=True, read_only=True)
+    lieux_proches = LieuSerializer(many=True, read_only=True)
+
+    class Meta(PointEntreeSerializer.Meta):
+        fields = PointEntreeSerializer.Meta.fields + [
+            'pratiques', 'expressions', 'lieux_proches',
+        ]

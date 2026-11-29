@@ -8,5 +8,6 @@ router.register('pratiques', views.PratiqueViewSet)
 router.register('fetes', views.FeteViewSet)
 router.register('expressions', views.ExpressionViewSet)
 router.register('plats', views.PlatViewSet)
+router.register('points-entree', views.PointEntreeViewSet)
 
 urlpatterns = router.urls

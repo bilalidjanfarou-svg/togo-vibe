@@ -6,6 +6,7 @@ const LIENS = [
   ['/lieux', 'Lieux'],
   ['/pratiques', 'Pratiques'],
   ['/fetes-et-langues', 'Fêtes et langues'],
+  ['/arrivee', 'Je viens d’arriver'],
 ];
 
 export default function Nav() {
