@@ -1,3 +1,36 @@
 from django.test import TestCase
+from .models import Region, Lieu, Pratique, Expression
 
-# Create your tests here.
+
+class ApiTests(TestCase):
+    def setUp(self):
+        self.region = Region.objects.create(nom='Plateaux', slug='plateaux')
+        self.lieu = Lieu.objects.create(
+            nom='Mont Agou', slug='mont-agou', region=self.region, categorie='nature'
+        )
+        Pratique.objects.create(
+            titre='Saluer avant de demander', categorie='salutations', lieu=self.lieu
+        )
+        Expression.objects.create(langue='ewe', texte='Akpé', traduction='Merci')
+
+    def test_liste_regions(self):
+        r = self.client.get('/api/regions/')
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(r.json()['count'], 1)
+
+    def test_detail_lieu_contient_ses_pratiques(self):
+        r = self.client.get('/api/lieux/mont-agou/')
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(len(r.json()['pratiques']), 1)
+
+    def test_filtre_lieux_par_categorie(self):
+        nature = self.client.get('/api/lieux/?categorie=nature').json()
+        ville = self.client.get('/api/lieux/?categorie=ville').json()
+        self.assertEqual(nature['count'], 1)
+        self.assertEqual(ville['count'], 0)
+
+    def test_filtre_expressions_par_langue(self):
+        ewe = self.client.get('/api/expressions/?langue=ewe').json()
+        kabye = self.client.get('/api/expressions/?langue=kabye').json()
+        self.assertEqual(ewe['count'], 1)
+        self.assertEqual(kabye['count'], 0)
