@@ -1,4 +1,5 @@
 import { Suspense } from 'react';
+import Link from 'next/link';
 
 const API = process.env.NEXT_PUBLIC_API_URL ?? 'http://127.0.0.1:8000/api';
 
@@ -33,6 +34,12 @@ export default function Home() {
           Découvrez le Togo comme les Togolais le vivent.
         </p>
 
+        <Link
+           href="/lieux"
+          className="mt-6 inline-block rounded-lg bg-[#0F3D2E] px-5 py-3 font-semibold text-white"
+          >
+          Explorer les lieux
+        </Link>
         <h2 className="mt-12 text-2xl font-semibold text-[#0F3D2E]">
           Cinq régions, cinq visages
         </h2>
