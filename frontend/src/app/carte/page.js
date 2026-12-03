@@ -1,11 +1,11 @@
 import { Suspense } from 'react';
 import Link from 'next/link';
-import { apiGet } from '@/lib/api';
+import { apiGetAll } from '@/lib/api';
 import CarteLieuxClient from '@/components/CarteLieuxClient';
 
 async function Carte() {
-  const data = await apiGet('/lieux/');
-  const lieux = data.results.filter(
+  const tous = await apiGetAll('/lieux/');
+  const lieux = tous.filter(
     (lieu) => lieu.latitude !== null && lieu.longitude !== null
   );
 

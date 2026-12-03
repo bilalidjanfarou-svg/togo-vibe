@@ -8,13 +8,14 @@ async function Regions() {
   return (
     <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
       {data.results.map((region) => (
-        <div
+        <Link
           key={region.id}
-          className="rounded-xl border border-[#E5DCC8] bg-white p-5"
+          href={`/regions/${region.slug}`}
+          className="rounded-xl border border-[#E5DCC8] bg-white p-5 hover:border-[#0F3D2E]"
         >
           <h3 className="text-lg font-semibold text-[#0F3D2E]">{region.nom}</h3>
           <p className="mt-2 text-sm text-[#4F5A54]">{region.description}</p>
-        </div>
+        </Link>
       ))}
     </div>
   );

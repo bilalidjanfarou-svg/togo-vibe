@@ -10,3 +10,17 @@ export async function apiGet(path) {
   }
   return res.json();
 }
+
+export async function apiGetAll(path) {
+  const separateur = path.includes('?') ? '&' : '?';
+  const elements = [];
+
+  for (let page = 1; page <= 50; page++) {
+    const data = await apiGet(`${path}${separateur}page=${page}`);
+    if (!data) break;
+    elements.push(...data.results);
+    if (!data.next) break;
+  }
+
+  return elements;
+}
