@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
 import Link from 'next/link';
-import { apiGet } from '@/lib/api';
+import { apiGetAll } from '@/lib/api';
 import Etiquette from '@/components/Etiquette';
 
 const LANGUES = [
@@ -10,15 +10,15 @@ const LANGUES = [
 ];
 
 async function Fetes() {
-  const data = await apiGet('/fetes/');
+  const fetes = await apiGetAll('/fetes/');
 
-  if (data.results.length === 0) {
+  if (fetes.length === 0) {
     return <p className="mt-4 text-[#4F5A54]">Aucune fête renseignée pour l’instant.</p>;
   }
 
   return (
     <div className="mt-4 grid gap-3">
-      {data.results.map((f) => (
+      {fetes.map((f)  => (
         <div key={f.id} className="rounded-xl border border-[#E5DCC8] bg-white p-4">
           <div className="flex flex-wrap items-center gap-2">
             <h3 className="text-lg font-semibold text-[#0F3D2E]">{f.nom}</h3>
@@ -57,16 +57,16 @@ function OngletsLangues({ active }) {
 async function Lexique({ searchParams }) {
   const { langue } = await searchParams;
   const active = LANGUES.some((l) => l.valeur === langue) ? langue : 'ewe';
-  const data = await apiGet(`/expressions/?langue=${active}`);
+  const expressions = await apiGetAll(`/expressions/?langue=${active}`);
 
   return (
     <>
       <OngletsLangues active={active} />
-      {data.results.length === 0 ? (
+      {expressions.length === 0 ? (
         <p className="mt-4 text-[#4F5A54]">Aucune expression dans cette langue pour l’instant.</p>
       ) : (
         <div className="mt-4 grid gap-3">
-          {data.results.map((e) => (
+          {expressions.map((e) => (
             <div
               key={e.id}
               className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E5DCC8] bg-white p-4"

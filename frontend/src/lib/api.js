@@ -1,14 +1,23 @@
+import { cacheLife } from 'next/cache';
+
 const API = process.env.NEXT_PUBLIC_API_URL ?? 'http://127.0.0.1:8000/api';
 
-export async function apiGet(path) {
-  const res = await fetch(`${API}${path}`);
+async function chargerJson(url) {
+  'use cache';
+  cacheLife('minutes');
+
+  const res = await fetch(url);
   if (res.status === 404) {
     return null;
   }
   if (!res.ok) {
-    throw new Error(`Erreur API ${res.status} sur ${path}`);
+    throw new Error(`Erreur API ${res.status} sur ${url}`);
   }
   return res.json();
+}
+
+export async function apiGet(path) {
+  return chargerJson(`${API}${path}`);
 }
 
 export async function apiGetAll(path) {

@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-import { apiGet } from '@/lib/api';
+import { apiGetAll } from '@/lib/api';
 import Link from 'next/link';
 import Etiquette from '@/components/Etiquette';
 
@@ -38,16 +38,18 @@ function Onglets({ active }) {
 async function Guide({ searchParams }) {
   const { categorie } = await searchParams;
   const active = CATEGORIES.some((c) => c.valeur === categorie) ? categorie : undefined;
-  const data = await apiGet(active ? `/pratiques/?categorie=${active}` : '/pratiques/');
+  const pratiques = await apiGetAll(
+  active ? `/pratiques/?categorie=${active}` : '/pratiques/'
+);
 
   return (
     <>
       <Onglets active={active} />
-      {data.results.length === 0 ? (
+      {pratiques.length === 0 ? (
         <p className="mt-6 text-[#4F5A54]">Aucune pratique dans cette catégorie pour l’instant.</p>
       ) : (
         <div className="mt-6 grid gap-4 md:grid-cols-2">
-          {data.results.map((p) => (
+          {pratiques.map((p) => (
             <div key={p.id} className="rounded-xl border border-[#E5DCC8] bg-white p-5">
               <div className="flex flex-wrap items-center gap-2">
                 <h2 className="text-lg font-semibold text-[#0F3D2E]">{p.titre}</h2>
