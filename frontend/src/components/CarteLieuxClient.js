@@ -7,6 +7,6 @@ const CarteLieux = dynamic(() => import('./CarteLieux'), {
   loading: () => <p className="p-6">Chargement de la carte…</p>,
 });
 
-export default function CarteLieuxClient({ lieux }) {
-  return <CarteLieux lieux={lieux} />;
+export default function CarteLieuxClient({ lieux, langue }) {
+  return <CarteLieux lieux={lieux} langue={langue} />;
 }

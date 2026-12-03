@@ -1,7 +1,8 @@
 import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
+import ".../globals.css";
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
+import { lang } from 'next/root-params';
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -17,11 +18,13 @@ export const metadata = {
   title: 'Togo Vibe',
   description: 'Explorez le paysage et la culture du Togo, lieu par lieu.',
 };
-
-export default function RootLayout({ children }) {
+export async function generateStaticParams() {
+  return [{ lang: 'fr' }, { lang: 'en' }];
+}
+export default async function RootLayout({ children }) {
   return (
     <html
-      lang="en"
+      lang={await lang()}
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body

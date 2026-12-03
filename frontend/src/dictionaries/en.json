@@ -1,0 +1,38 @@
+{
+  "nav": {
+    "accueil": "Home",
+    "carte": "Map",
+    "lieux": "Places",
+    "pratiques": "Customs",
+    "fetes": "Festivals and languages",
+    "arrivee": "I’ve just arrived"
+  },
+  "footer": {
+    "texte": "Exploring Togo, place by place. Content marked “To be verified” is still being checked with local sources.",
+    "carte": "Map data © OpenStreetMap contributors."
+  },
+  "categoriesLieu": {
+    "nature": "Nature",
+    "ville": "City",
+    "culturel": "Cultural site",
+    "marche": "Market"
+  },
+  "categoriesPratique": {
+    "salutations": "Greetings",
+    "repas": "Meals",
+    "tenue": "Dress",
+    "marches": "Markets",
+    "respect": "Respect for elders",
+    "sacre": "Sacred places"
+  },
+  "typesEntree": {
+    "aeroport": "Airport",
+    "frontiere": "Land border",
+    "port": "Port"
+  },
+  "langues": {
+    "ewe": "Ewe",
+    "kabye": "Kabiye",
+    "mina": "Mina"
+  }
+}

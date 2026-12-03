@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { MapContainer, TileLayer, CircleMarker, Popup } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 
-export default function CarteLieux({ lieux }) {
+export default function CarteLieux({ lieux, langue }) {
   return (
     <MapContainer
       center={[8.6, 1.0]}
@@ -35,7 +35,7 @@ export default function CarteLieux({ lieux }) {
             <br />
             {lieu.categorie_label} · {lieu.region_nom}
             <br />
-            <Link href={`/lieux/${lieu.slug}`}>Voir la fiche</Link>
+            <Link href={`/${langue}/lieux/${lieu.slug}`}>Voir la fiche</Link>
           </Popup>
         </CircleMarker>
       ))}

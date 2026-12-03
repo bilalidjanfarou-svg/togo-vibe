@@ -1,0 +1,38 @@
+{
+  "nav": {
+    "accueil": "Accueil",
+    "carte": "Carte",
+    "lieux": "Lieux",
+    "pratiques": "Pratiques",
+    "fetes": "Fêtes et langues",
+    "arrivee": "Je viens d’arriver"
+  },
+  "footer": {
+    "texte": "Explorer le Togo, lieu par lieu. Les contenus marqués « À valider » sont en cours de vérification avec des sources locales.",
+    "carte": "Fond de carte © contributeurs OpenStreetMap."
+  },
+  "categoriesLieu": {
+    "nature": "Nature",
+    "ville": "Ville",
+    "culturel": "Site culturel",
+    "marche": "Marché"
+  },
+  "categoriesPratique": {
+    "salutations": "Salutations",
+    "repas": "Repas",
+    "tenue": "Tenue",
+    "marches": "Marchés",
+    "respect": "Respect des aînés",
+    "sacre": "Lieux sacrés"
+  },
+  "typesEntree": {
+    "aeroport": "Aéroport",
+    "frontiere": "Frontière terrestre",
+    "port": "Port"
+  },
+  "langues": {
+    "ewe": "Éwé",
+    "kabye": "Kabyè",
+    "mina": "Mina"
+  }
+}
