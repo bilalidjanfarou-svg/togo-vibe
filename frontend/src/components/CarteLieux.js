@@ -24,6 +24,13 @@ export default function CarteLieux({ lieux }) {
           pathOptions={{ color: '#0F3D2E', fillColor: '#A9402B', fillOpacity: 0.9 }}
         >
           <Popup>
+            {lieu.image && (
+              <img
+                src={lieu.image}
+                alt=""
+                style={{ width: 160, borderRadius: 8, marginBottom: 6 }}
+              />
+            )}
             <strong>{lieu.nom}</strong>
             <br />
             {lieu.categorie_label} · {lieu.region_nom}

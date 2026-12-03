@@ -29,6 +29,10 @@ class Lieu(models.Model):
     latitude = models.FloatField(null=True, blank=True)
     longitude = models.FloatField(null=True, blank=True)
     image_url = models.URLField(blank=True)
+    image = models.ImageField(upload_to='lieux/', blank=True)
+    image_credit = models.CharField(
+        max_length=200, blank=True, help_text='Auteur ou source de la photo'
+    )
 
     class Meta:
         ordering = ['nom']

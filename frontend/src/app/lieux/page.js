@@ -87,6 +87,14 @@ async function Lieux({ searchParams }) {
               href={`/lieux/${lieu.slug}`}
               className="rounded-xl border border-[#E5DCC8] bg-white p-5 hover:border-[#0F3D2E]"
             >
+                            {lieu.image && (
+                <img
+                  src={lieu.image}
+                  alt={lieu.nom}
+                  loading="lazy"
+                  className="mb-3 h-40 w-full rounded-lg object-cover"
+                />
+              )}
               <Etiquette>{lieu.categorie_label}</Etiquette>
               <h2 className="mt-3 text-xl font-semibold text-[#0F3D2E]">{lieu.nom}</h2>
               <p className="mt-1 text-sm text-[#4F5A54]">Région {lieu.region_nom}</p>

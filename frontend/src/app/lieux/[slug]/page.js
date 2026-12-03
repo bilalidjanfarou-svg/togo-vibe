@@ -20,6 +20,20 @@ async function Fiche({ params }) {
         <Etiquette>{lieu.categorie_label}</Etiquette>
       </div>
       <p className="mt-1 text-sm text-[#4F5A54]">Région {lieu.region_nom}</p>
+            {lieu.image && (
+        <figure className="mt-6">
+          <img
+            src={lieu.image}
+            alt={lieu.nom}
+            className="h-72 w-full rounded-xl object-cover"
+          />
+          {lieu.image_credit && (
+            <figcaption className="mt-1 text-xs text-[#4F5A54]">
+              Photo : {lieu.image_credit}
+            </figcaption>
+          )}
+        </figure>
+      )}
 
       <h2 className="mt-10 text-2xl font-semibold text-[#0F3D2E]">Le paysage</h2>
       <p className="mt-2">{lieu.description_paysage || 'À venir.'}</p>
