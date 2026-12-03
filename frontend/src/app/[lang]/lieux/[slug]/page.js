@@ -1,11 +1,12 @@
 import { Suspense } from 'react';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import Link from '@/components/LienLocal';
 import { apiGet } from '@/lib/api';
-import Etiquette from '@/components/Etiquette'
-
+import { getDictionary } from '@/lib/dictionnaires';
+import Etiquette from '@/components/Etiquette';
 
 async function Fiche({ params }) {
+  const t = await getDictionary();
   const { slug } = await params;
   const lieu = await apiGet(`/lieux/${slug}/`);
 
@@ -17,10 +18,13 @@ async function Fiche({ params }) {
     <>
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <h1 className="text-4xl font-bold text-[#0F3D2E]">{lieu.nom}</h1>
-        <Etiquette>{lieu.categorie_label}</Etiquette>
+        <Etiquette>{t.categoriesLieu[lieu.categorie] ?? lieu.categorie_label}</Etiquette>
       </div>
-      <p className="mt-1 text-sm text-[#4F5A54]">Région {lieu.region_nom}</p>
-            {lieu.image && (
+      <p className="mt-1 text-sm text-[#4F5A54]">
+        {t.commun.regionNom.replace('{nom}', lieu.region_nom)}
+      </p>
+
+      {lieu.image && (
         <figure className="mt-6">
           <img
             src={lieu.image}
@@ -29,34 +33,34 @@ async function Fiche({ params }) {
           />
           {lieu.image_credit && (
             <figcaption className="mt-1 text-xs text-[#4F5A54]">
-              Photo : {lieu.image_credit}
+              {t.commun.photo} {lieu.image_credit}
             </figcaption>
           )}
         </figure>
       )}
 
-      <h2 className="mt-10 text-2xl font-semibold text-[#0F3D2E]">Le paysage</h2>
-      <p className="mt-2">{lieu.description_paysage || 'À venir.'}</p>
+      <h2 className="mt-10 text-2xl font-semibold text-[#0F3D2E]">{t.fiche.paysage}</h2>
+      <p className="mt-2">{lieu.description_paysage || t.commun.aVenir}</p>
 
-      <h2 className="mt-10 text-2xl font-semibold text-[#0F3D2E]">Pratiques locales</h2>
+      <h2 className="mt-10 text-2xl font-semibold text-[#0F3D2E]">{t.fiche.pratiques}</h2>
       {lieu.pratiques.length === 0 ? (
-        <p className="mt-2 text-[#4F5A54]">Aucune pratique renseignée pour l’instant.</p>
+        <p className="mt-2 text-[#4F5A54]">{t.fiche.aucunePratique}</p>
       ) : (
         <div className="mt-4 grid gap-4">
           {lieu.pratiques.map((p) => (
             <div key={p.id} className="rounded-xl border border-[#E5DCC8] bg-white p-5">
               <div className="flex flex-wrap items-center gap-2">
                 <h3 className="text-lg font-semibold text-[#0F3D2E]">{p.titre}</h3>
-                <Etiquette>{p.categorie_label}</Etiquette>
-                {!p.valide && <Etiquette>À valider</Etiquette>}
+                <Etiquette>{t.categoriesPratique[p.categorie] ?? p.categorie_label}</Etiquette>
+                {!p.valide && <Etiquette>{t.commun.aValider}</Etiquette>}
               </div>
               <div className="mt-3 grid gap-4 sm:grid-cols-2">
                 <div>
-                  <p className="text-xs font-bold text-[#0F3D2E]">À FAIRE</p>
+                  <p className="text-xs font-bold text-[#0F3D2E]">{t.commun.aFaire}</p>
                   <p className="mt-1 text-sm text-[#4F5A54]">{p.a_faire || '—'}</p>
                 </div>
                 <div>
-                  <p className="text-xs font-bold text-[#A9402B]">À ÉVITER</p>
+                  <p className="text-xs font-bold text-[#A9402B]">{t.commun.aEviter}</p>
                   <p className="mt-1 text-sm text-[#4F5A54]">{p.a_eviter || '—'}</p>
                 </div>
               </div>
@@ -65,9 +69,9 @@ async function Fiche({ params }) {
         </div>
       )}
 
-      <h2 className="mt-10 text-2xl font-semibold text-[#0F3D2E]">Fêtes liées</h2>
+      <h2 className="mt-10 text-2xl font-semibold text-[#0F3D2E]">{t.fiche.fetes}</h2>
       {lieu.fetes.length === 0 ? (
-        <p className="mt-2 text-[#4F5A54]">Aucune fête renseignée pour l’instant.</p>
+        <p className="mt-2 text-[#4F5A54]">{t.fiche.aucuneFete}</p>
       ) : (
         <ul className="mt-4 grid gap-3">
           {lieu.fetes.map((f) => (
@@ -80,18 +84,20 @@ async function Fiche({ params }) {
         </ul>
       )}
 
-      <h2 className="mt-10 text-2xl font-semibold text-[#0F3D2E]">Infos pratiques</h2>
-      <p className="mt-2">{lieu.infos_pratiques || 'À venir.'}</p>
+      <h2 className="mt-10 text-2xl font-semibold text-[#0F3D2E]">{t.fiche.infos}</h2>
+      <p className="mt-2">{lieu.infos_pratiques || t.commun.aVenir}</p>
     </>
   );
 }
 
-export default function LieuPage({ params }) {
+export default async function LieuPage({ params }) {
+  const t = await getDictionary();
+
   return (
     <main className="min-h-screen bg-[#FBF6EC] text-[#1D2B24]">
       <section className="mx-auto max-w-3xl px-6 py-12">
-        <Link href="/lieux" className="text-sm text-[#A9402B]">← Tous les lieux</Link>
-        <Suspense fallback={<p className="mt-6">Chargement du lieu…</p>}>
+        <Link href="/lieux" className="text-sm text-[#A9402B]">{t.fiche.retour}</Link>
+        <Suspense fallback={<p className="mt-6">{t.fiche.chargement}</p>}>
           <Fiche params={params} />
         </Suspense>
       </section>

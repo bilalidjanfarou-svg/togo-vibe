@@ -1,35 +1,47 @@
 import { Suspense } from 'react';
-import Link from 'next/link';
-import { apiGetAll } from '@/lib/api';
-import CarteLieuxClient from '@/components/CarteLieuxClient';
 import { lang } from 'next/root-params';
+import Link from '@/components/LienLocal';
+import { apiGetAll } from '@/lib/api';
+import { getDictionary } from '@/lib/dictionnaires';
+import CarteLieuxClient from '@/components/CarteLieuxClient';
 
 async function Carte() {
-  const tous = await apiGetAll('/lieux/');
-  const lieux = tous.filter(
-    (lieu) => lieu.latitude !== null && lieu.longitude !== null
-  );
+  const t = await getDictionary();
   const langue = await lang();
+  const tous = await apiGetAll('/lieux/');
+
+  const lieux = tous
+    .filter((lieu) => lieu.latitude !== null && lieu.longitude !== null)
+    .map((lieu) => ({
+      ...lieu,
+      categorie_label: t.categoriesLieu[lieu.categorie] ?? lieu.categorie_label,
+    }));
 
   return (
     <>
       <p className="mt-2 text-[#4F5A54]">
-        {lieux.length} lieu(x) sur la carte. Clique sur un point pour voir la fiche.
+        {lieux.length} {t.carte.compte}
       </p>
       <div className="mt-6 h-[560px] overflow-hidden rounded-xl border border-[#E5DCC8]">
-        <CarteLieuxClient lieux={lieux} />
+        <CarteLieuxClient
+          lieux={lieux}
+          langue={langue}
+          voirFiche={t.carte.voirFiche}
+        />
       </div>
     </>
   );
 }
 
-export default function CartePage() {
+export default async function CartePage() {
+  const t = await getDictionary();
+
   return (
     <main className="min-h-screen bg-[#FBF6EC] text-[#1D2B24]">
       <section className="mx-auto max-w-5xl px-6 py-12">
-        <Link href="/" className="text-sm text-[#A9402B]">← Accueil</Link>
-        <h1 className="mt-4 text-4xl font-bold text-[#0F3D2E]">Carte du Togo</h1>
-        <Suspense fallback={<p className="mt-6">Chargement…</p>}>
+        <Link href="/" className="text-sm text-[#A9402B]">{t.commun.accueilLien}</Link>
+        <h1 className="mt-4 text-4xl font-bold text-[#0F3D2E]">{t.carte.titre}</h1>
+        <Suspense fallback={<p className="mt-6">{t.commun.chargement}</p>}>
           <Carte />
         </Suspense>
       </section>

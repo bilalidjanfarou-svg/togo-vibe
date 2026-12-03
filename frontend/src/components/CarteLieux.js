@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { MapContainer, TileLayer, CircleMarker, Popup } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 
-export default function CarteLieux({ lieux, langue }) {
+export default function CarteLieux({ lieux, langue, voirFiche }) {
   return (
     <MapContainer
       center={[8.6, 1.0]}
@@ -13,7 +13,7 @@ export default function CarteLieux({ lieux, langue }) {
       style={{ height: '100%', width: '100%' }}
     >
       <TileLayer
-        attribution='&copy; contributeurs <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
         url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
       {lieux.map((lieu) => (
@@ -35,7 +35,7 @@ export default function CarteLieux({ lieux, langue }) {
             <br />
             {lieu.categorie_label} · {lieu.region_nom}
             <br />
-            <Link href={`/${langue}/lieux/${lieu.slug}`}>Voir la fiche</Link>
+            <Link href={`/${langue}/lieux/${lieu.slug}`}>{voirFiche}</Link>
           </Popup>
         </CircleMarker>
       ))}

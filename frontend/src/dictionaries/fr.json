@@ -11,6 +11,109 @@
     "texte": "Explorer le Togo, lieu par lieu. Les contenus marqués « À valider » sont en cours de vérification avec des sources locales.",
     "carte": "Fond de carte © contributeurs OpenStreetMap."
   },
+  "meta": {
+    "description": "Explorez le paysage et la culture du Togo, lieu par lieu."
+  },
+  "commun": {
+    "aValider": "À valider",
+    "aVenir": "À venir.",
+    "accueilLien": "← Accueil",
+    "chargement": "Chargement…",
+    "regionNom": "Région {nom}",
+    "aFaire": "À FAIRE",
+    "aEviter": "À ÉVITER",
+    "photo": "Photo :"
+  },
+  "accueil": {
+    "badge": "Bienvenue au Togo",
+    "titre": "Découvrez le Togo comme les Togolais le vivent.",
+    "intro": "Chaque lieu s’explore avec ses coutumes : saluer, partager un repas, respecter les aînés. Voyagez en comprenant.",
+    "boutonCarte": "Explorer la carte",
+    "boutonArrivee": "Je viens d’arriver",
+    "regionsTitre": "Cinq régions, cinq visages",
+    "regionsChargement": "Chargement des régions…",
+    "essentielTitre": "À savoir en arrivant",
+    "essentielLien": "Tout le guide des usages →",
+    "essentielVide": "Les premiers usages arrivent bientôt.",
+    "ctaTitre": "Vous venez d’arriver au Togo ?",
+    "ctaTexte": "Choisissez votre point d’entrée et recevez votre mini-guide : premiers mots, usages dans la rue et lieux à voir près de vous.",
+    "ctaBouton": "Recevoir mon guide"
+  },
+  "lieux": {
+    "titre": "Les lieux",
+    "chargement": "Chargement des lieux…",
+    "filtreRegion": "Région",
+    "filtreCategorie": "Catégorie",
+    "toutes": "Toutes",
+    "aucun": "Aucun lieu ne correspond à ces filtres.",
+    "compte": "lieu(x)",
+    "precedent": "← Précédent",
+    "suivant": "Suivant →",
+    "page": "Page"
+  },
+  "fiche": {
+    "retour": "← Tous les lieux",
+    "paysage": "Le paysage",
+    "pratiques": "Pratiques locales",
+    "aucunePratique": "Aucune pratique renseignée pour l’instant.",
+    "fetes": "Fêtes liées",
+    "aucuneFete": "Aucune fête renseignée pour l’instant.",
+    "infos": "Infos pratiques",
+    "chargement": "Chargement du lieu…"
+  },
+  "carte": {
+    "titre": "Carte du Togo",
+    "compte": "lieu(x) sur la carte. Clique sur un point pour voir la fiche.",
+    "voirFiche": "Voir la fiche"
+  },
+  "pratiques": {
+    "titre": "Guide des usages",
+    "intro": "Les coutumes à connaître pour voyager en comprenant.",
+    "chargement": "Chargement du guide…",
+    "toutes": "Toutes",
+    "aucune": "Aucune pratique dans cette catégorie pour l’instant."
+  },
+  "fetes": {
+    "titre": "Fêtes et langues",
+    "calendrier": "Calendrier des fêtes",
+    "chargementFetes": "Chargement des fêtes…",
+    "aucuneFete": "Aucune fête renseignée pour l’instant.",
+    "lexique": "Mini-lexique",
+    "chargementLexique": "Chargement du lexique…",
+    "aucuneExpression": "Aucune expression dans cette langue pour l’instant.",
+    "aValiderLocuteur": "À valider avec un locuteur"
+  },
+  "arrivee": {
+    "titre": "Bienvenue ! Où arrivez-vous ?",
+    "intro": "Choisissez votre point d’entrée pour recevoir votre mini-guide.",
+    "chargement": "Chargement…",
+    "aucun": "Aucun point d’entrée pour l’instant.",
+    "voirGuide": "Voir mon guide de bienvenue →",
+    "retour": "← Choisir un autre point d’entrée",
+    "chargementGuide": "Chargement de votre guide…",
+    "bienvenueDefaut": "Bienvenue au Togo !",
+    "premiersMots": "Premiers mots",
+    "dansLaRue": "Dans la rue",
+    "pres": "Près de vous"
+  },
+  "regions": {
+    "chargement": "Chargement de la région…",
+    "lieux": "Lieux à découvrir",
+    "usages": "Usages locaux",
+    "fetes": "Fêtes",
+    "gastronomie": "Gastronomie"
+  },
+  "erreur": {
+    "titre": "Contenu momentanément indisponible",
+    "texte": "Nous n’avons pas pu charger cette page. Réessayez dans un instant.",
+    "bouton": "Réessayer"
+  },
+  "introuvable": {
+    "titre": "Page introuvable",
+    "texte": "Cette page n’existe pas, ou le lieu a changé de nom.",
+    "accueil": "Retour à l’accueil",
+    "lieux": "Voir les lieux"
+  },
   "categoriesLieu": {
     "nature": "Nature",
     "ville": "Ville",

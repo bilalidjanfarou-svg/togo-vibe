@@ -11,6 +11,109 @@
     "texte": "Exploring Togo, place by place. Content marked “To be verified” is still being checked with local sources.",
     "carte": "Map data © OpenStreetMap contributors."
   },
+  "meta": {
+    "description": "Explore Togo’s landscapes and culture, place by place."
+  },
+  "commun": {
+    "aValider": "To be verified",
+    "aVenir": "Coming soon.",
+    "accueilLien": "← Home",
+    "chargement": "Loading…",
+    "regionNom": "{nom} Region",
+    "aFaire": "DO",
+    "aEviter": "AVOID",
+    "photo": "Photo:"
+  },
+  "accueil": {
+    "badge": "Welcome to Togo",
+    "titre": "Discover Togo the way Togolese people live it.",
+    "intro": "Every place comes with its customs: how to greet, share a meal, respect elders. Travel with understanding.",
+    "boutonCarte": "Explore the map",
+    "boutonArrivee": "I’ve just arrived",
+    "regionsTitre": "Five regions, five faces",
+    "regionsChargement": "Loading regions…",
+    "essentielTitre": "Good to know when you arrive",
+    "essentielLien": "The full guide to customs →",
+    "essentielVide": "The first customs are coming soon.",
+    "ctaTitre": "Just arrived in Togo?",
+    "ctaTexte": "Choose your point of entry and get your mini-guide: first words, street etiquette and places to see near you.",
+    "ctaBouton": "Get my guide"
+  },
+  "lieux": {
+    "titre": "Places",
+    "chargement": "Loading places…",
+    "filtreRegion": "Region",
+    "filtreCategorie": "Category",
+    "toutes": "All",
+    "aucun": "No place matches these filters.",
+    "compte": "place(s)",
+    "precedent": "← Previous",
+    "suivant": "Next →",
+    "page": "Page"
+  },
+  "fiche": {
+    "retour": "← All places",
+    "paysage": "The landscape",
+    "pratiques": "Local customs",
+    "aucunePratique": "No customs listed yet.",
+    "fetes": "Related festivals",
+    "aucuneFete": "No festivals listed yet.",
+    "infos": "Practical information",
+    "chargement": "Loading the place…"
+  },
+  "carte": {
+    "titre": "Map of Togo",
+    "compte": "place(s) on the map. Click a point to see the place page.",
+    "voirFiche": "View the page"
+  },
+  "pratiques": {
+    "titre": "Guide to customs",
+    "intro": "The customs worth knowing to travel with understanding.",
+    "chargement": "Loading the guide…",
+    "toutes": "All",
+    "aucune": "No customs in this category yet."
+  },
+  "fetes": {
+    "titre": "Festivals and languages",
+    "calendrier": "Festival calendar",
+    "chargementFetes": "Loading festivals…",
+    "aucuneFete": "No festivals listed yet.",
+    "lexique": "Phrasebook",
+    "chargementLexique": "Loading the phrasebook…",
+    "aucuneExpression": "No phrases in this language yet.",
+    "aValiderLocuteur": "To be checked with a native speaker"
+  },
+  "arrivee": {
+    "titre": "Welcome! Where are you arriving?",
+    "intro": "Choose your point of entry to get your mini-guide.",
+    "chargement": "Loading…",
+    "aucun": "No point of entry yet.",
+    "voirGuide": "See my welcome guide →",
+    "retour": "← Choose another point of entry",
+    "chargementGuide": "Loading your guide…",
+    "bienvenueDefaut": "Welcome to Togo!",
+    "premiersMots": "First words",
+    "dansLaRue": "On the street",
+    "pres": "Near you"
+  },
+  "regions": {
+    "chargement": "Loading the region…",
+    "lieux": "Places to discover",
+    "usages": "Local customs",
+    "fetes": "Festivals",
+    "gastronomie": "Food"
+  },
+  "erreur": {
+    "titre": "Content temporarily unavailable",
+    "texte": "We couldn’t load this page. Please try again in a moment.",
+    "bouton": "Try again"
+  },
+  "introuvable": {
+    "titre": "Page not found",
+    "texte": "This page doesn’t exist, or the place has been renamed.",
+    "accueil": "Back to home",
+    "lieux": "See the places"
+  },
   "categoriesLieu": {
     "nature": "Nature",
     "ville": "City",

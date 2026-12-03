@@ -1,6 +1,7 @@
 import { Suspense } from 'react';
-import Link from 'next/link';
+import Link from '@/components/LienLocal';
 import { apiGet } from '@/lib/api';
+import { getDictionary } from '@/lib/dictionnaires';
 
 async function Regions() {
   const data = await apiGet('/regions/');
@@ -22,11 +23,12 @@ async function Regions() {
 }
 
 async function Essentiel() {
+  const t = await getDictionary();
   const data = await apiGet('/pratiques/');
   const pratiques = data.results.slice(0, 3);
 
   if (pratiques.length === 0) {
-    return <p className="mt-6 text-[#4F5A54]">Les premiers usages arrivent bientôt.</p>;
+    return <p className="mt-6 text-[#4F5A54]">{t.accueil.essentielVide}</p>;
   }
 
   return (
@@ -41,67 +43,64 @@ async function Essentiel() {
   );
 }
 
-export default function Home() {
+export default async function Home() {
+  const t = await getDictionary();
+  const a = t.accueil;
+
   return (
     <main className="bg-[#FBF6EC] text-[#1D2B24]">
       <section className="mx-auto max-w-5xl px-6 py-20">
         <span className="rounded-full bg-[#F3E7C4] px-3 py-1 text-sm font-semibold text-[#5B4300]">
-          Bienvenue au Togo
+          {a.badge}
         </span>
         <h1 className="mt-6 max-w-3xl text-5xl font-bold leading-tight text-[#0F3D2E]">
-          Découvrez le Togo comme les Togolais le vivent.
+          {a.titre}
         </h1>
-        <p className="mt-6 max-w-2xl text-lg">
-          Chaque lieu s’explore avec ses coutumes : saluer, partager un repas,
-          respecter les aînés. Voyagez en comprenant.
-        </p>
+        <p className="mt-6 max-w-2xl text-lg">{a.intro}</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link
             href="/carte"
             className="rounded-lg bg-[#0F3D2E] px-6 py-3 font-semibold text-white"
           >
-            Explorer la carte
+            {a.boutonCarte}
           </Link>
           <Link
             href="/arrivee"
             className="rounded-lg border-2 border-[#0F3D2E] px-6 py-3 font-semibold text-[#0F3D2E]"
           >
-            Je viens d’arriver
+            {a.boutonArrivee}
           </Link>
         </div>
       </section>
 
       <section className="mx-auto max-w-5xl px-6 pb-16">
-        <h2 className="text-3xl font-bold text-[#0F3D2E]">Cinq régions, cinq visages</h2>
-        <Suspense fallback={<p className="mt-6">Chargement des régions…</p>}>
+        <h2 className="text-3xl font-bold text-[#0F3D2E]">{a.regionsTitre}</h2>
+        <Suspense fallback={<p className="mt-6">{a.regionsChargement}</p>}>
           <Regions />
         </Suspense>
       </section>
 
       <section className="mx-auto max-w-5xl px-6 pb-16">
         <div className="flex flex-wrap items-end justify-between gap-2">
-          <h2 className="text-3xl font-bold text-[#0F3D2E]">À savoir en arrivant</h2>
+          <h2 className="text-3xl font-bold text-[#0F3D2E]">{a.essentielTitre}</h2>
           <Link href="/pratiques" className="text-sm font-semibold text-[#A9402B]">
-            Tout le guide des usages →
+            {a.essentielLien}
           </Link>
         </div>
-        <Suspense fallback={<p className="mt-6">Chargement…</p>}>
+        <Suspense fallback={<p className="mt-6">{t.commun.chargement}</p>}>
           <Essentiel />
         </Suspense>
       </section>
 
       <section className="mx-auto max-w-5xl px-6 pb-20">
         <div className="rounded-2xl bg-[#0F3D2E] p-8 text-white">
-          <h2 className="text-2xl font-bold">Vous venez d’arriver au Togo ?</h2>
-          <p className="mt-2 max-w-2xl">
-            Choisissez votre point d’entrée et recevez votre mini-guide : premiers
-            mots, usages dans la rue et lieux à voir près de vous.
-          </p>
+          <h2 className="text-2xl font-bold">{a.ctaTitre}</h2>
+          <p className="mt-2 max-w-2xl">{a.ctaTexte}</p>
           <Link
             href="/arrivee"
             className="mt-5 inline-block rounded-lg bg-white px-6 py-3 font-semibold text-[#0F3D2E]"
           >
-            Recevoir mon guide
+            {a.ctaBouton}
           </Link>
         </div>
       </section>
