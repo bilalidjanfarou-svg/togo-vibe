@@ -12,11 +12,11 @@ const LIENS = [
 export default function Nav() {
   return (
     <header className="border-b border-[#E5DCC8] bg-[#FBF6EC]">
-      <nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+      <nav className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 py-4">
         <Link href="/" className="text-xl font-bold text-[#0F3D2E]">
           Togo Vibe
         </Link>
-        <ul className="flex gap-6 text-sm font-medium text-[#1D2B24]">
+        <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm font-medium text-[#1D2B24]">
           {LIENS.map(([href, label]) => (
             <li key={href}>
               <Link href={href}>{label}</Link>
