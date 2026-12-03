@@ -2,13 +2,35 @@ from rest_framework import serializers
 from .models import Region, Lieu, Pratique, Fete, Expression, Plat, PointEntree
 
 
-class RegionSerializer(serializers.ModelSerializer):
+class TraduitSerializer(serializers.ModelSerializer):
+    """Remplace les champs par leur version anglaise quand l'adresse contient ?lang=en."""
+
+    champs_traduits = ()
+
+    def _anglais(self):
+        request = self.context.get('request')
+        return bool(request and request.query_params.get('lang') == 'en')
+
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+        if self._anglais():
+            for champ in self.champs_traduits:
+                valeur = getattr(instance, f'{champ}_en', '')
+                if valeur:
+                    data[champ] = valeur
+        return data
+
+
+class RegionSerializer(TraduitSerializer):
+    champs_traduits = ('nom', 'description')
+
     class Meta:
         model = Region
         fields = '__all__'
 
 
-class PratiqueSerializer(serializers.ModelSerializer):
+class PratiqueSerializer(TraduitSerializer):
+    champs_traduits = ('titre', 'a_faire', 'a_eviter')
     categorie_label = serializers.CharField(source='get_categorie_display', read_only=True)
 
     class Meta:
@@ -16,13 +38,16 @@ class PratiqueSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
 
-class FeteSerializer(serializers.ModelSerializer):
+class FeteSerializer(TraduitSerializer):
+    champs_traduits = ('nom', 'periode', 'description')
+
     class Meta:
         model = Fete
         fields = '__all__'
 
 
-class LieuSerializer(serializers.ModelSerializer):
+class LieuSerializer(TraduitSerializer):
+    champs_traduits = ('nom', 'description_paysage', 'infos_pratiques')
     region_nom = serializers.CharField(source='region.nom', read_only=True)
     categorie_label = serializers.CharField(source='get_categorie_display', read_only=True)
 
@@ -30,13 +55,20 @@ class LieuSerializer(serializers.ModelSerializer):
         model = Lieu
         fields = '__all__'
 
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+        if self._anglais() and instance.region.nom_en:
+            data['region_nom'] = instance.region.nom_en
+        return data
+
 
 class LieuDetailSerializer(LieuSerializer):
     pratiques = PratiqueSerializer(many=True, read_only=True)
     fetes = FeteSerializer(many=True, read_only=True)
 
 
-class ExpressionSerializer(serializers.ModelSerializer):
+class ExpressionSerializer(TraduitSerializer):
+    champs_traduits = ('traduction',)
     langue_label = serializers.CharField(source='get_langue_display', read_only=True)
 
     class Meta:
@@ -44,12 +76,16 @@ class ExpressionSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
 
-class PlatSerializer(serializers.ModelSerializer):
+class PlatSerializer(TraduitSerializer):
+    champs_traduits = ('description',)
+
     class Meta:
         model = Plat
         fields = '__all__'
 
-class PointEntreeSerializer(serializers.ModelSerializer):
+
+class PointEntreeSerializer(TraduitSerializer):
+    champs_traduits = ('nom', 'message_bienvenue')
     type_label = serializers.CharField(source='get_type_display', read_only=True)
 
     class Meta:

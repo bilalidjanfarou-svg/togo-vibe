@@ -5,7 +5,8 @@ class Region(models.Model):
     nom = models.CharField(max_length=80, unique=True)
     slug = models.SlugField(unique=True)
     description = models.TextField(blank=True)
-
+    nom_en = models.CharField(max_length=80, blank=True)
+    description_en = models.TextField(blank=True)
     class Meta:
         ordering = ['nom']
 
@@ -26,6 +27,9 @@ class Lieu(models.Model):
     categorie = models.CharField(max_length=20, choices=Categorie.choices)
     description_paysage = models.TextField(blank=True)
     infos_pratiques = models.TextField(blank=True)
+    nom_en = models.CharField(max_length=120, blank=True)
+    description_paysage_en = models.TextField(blank=True)
+    infos_pratiques_en = models.TextField(blank=True)
     latitude = models.FloatField(null=True, blank=True)
     longitude = models.FloatField(null=True, blank=True)
     image_url = models.URLField(blank=True)
@@ -55,6 +59,9 @@ class Pratique(models.Model):
     categorie = models.CharField(max_length=20, choices=Categorie.choices)
     a_faire = models.TextField(blank=True)
     a_eviter = models.TextField(blank=True)
+    titre_en = models.CharField(max_length=140, blank=True)
+    a_faire_en = models.TextField(blank=True)
+    a_eviter_en = models.TextField(blank=True)
     region = models.ForeignKey(
         Region, null=True, blank=True, on_delete=models.SET_NULL, related_name='pratiques'
     )
@@ -75,6 +82,9 @@ class Fete(models.Model):
     peuple = models.CharField(max_length=80, blank=True)
     periode = models.CharField(max_length=120, blank=True)
     description = models.TextField(blank=True)
+    nom_en = models.CharField(max_length=120, blank=True)
+    periode_en = models.CharField(max_length=120, blank=True)
+    description_en = models.TextField(blank=True)
     region = models.ForeignKey(
         Region, null=True, blank=True, on_delete=models.SET_NULL, related_name='fetes'
     )
@@ -99,6 +109,7 @@ class Expression(models.Model):
     langue = models.CharField(max_length=10, choices=Langue.choices)
     texte = models.CharField(max_length=200)
     traduction = models.CharField(max_length=200)
+    traduction_en = models.CharField(max_length=200, blank=True)
     valide = models.BooleanField(default=False, help_text='Validé par un locuteur')
 
     def __str__(self):
@@ -108,6 +119,7 @@ class Expression(models.Model):
 class Plat(models.Model):
     nom = models.CharField(max_length=120)
     description = models.TextField(blank=True)
+    description_en = models.TextField(blank=True)
     region = models.ForeignKey(
         Region, null=True, blank=True, on_delete=models.SET_NULL, related_name='plats'
     )
@@ -128,6 +140,8 @@ class PointEntree(models.Model):
     slug = models.SlugField(unique=True)
     type = models.CharField(max_length=20, choices=Type.choices)
     message_bienvenue = models.TextField(blank=True)
+    nom_en = models.CharField(max_length=120, blank=True)
+    message_bienvenue_en = models.TextField(blank=True)
     pratiques = models.ManyToManyField(Pratique, blank=True, related_name='points_entree')
     expressions = models.ManyToManyField(Expression, blank=True, related_name='points_entree')
     lieux_proches = models.ManyToManyField(Lieu, blank=True, related_name='points_entree')

@@ -34,3 +34,16 @@ class ApiTests(TestCase):
         kabye = self.client.get('/api/expressions/?langue=kabye').json()
         self.assertEqual(ewe['count'], 1)
         self.assertEqual(kabye['count'], 0)
+
+    def test_traduction_anglaise(self):
+        self.region.nom_en = 'Plateaux Region'
+        self.region.save()
+
+        francais = self.client.get('/api/regions/').json()['results'][0]
+        anglais = self.client.get('/api/regions/?lang=en').json()['results'][0]
+        self.assertEqual(francais['nom'], 'Plateaux')
+        self.assertEqual(anglais['nom'], 'Plateaux Region')
+
+        detail = self.client.get('/api/lieux/mont-agou/?lang=en').json()
+        self.assertEqual(detail['region_nom'], 'Plateaux Region')
+        self.assertEqual(detail['nom'], 'Mont Agou')
