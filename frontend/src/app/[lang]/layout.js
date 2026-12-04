@@ -1,8 +1,9 @@
 import { Geist, Geist_Mono } from "next/font/google";
-import ".../globals.css";
+import "../globals.css";
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import { lang } from 'next/root-params';
+import { getDictionary } from '@/lib/dictionnaires';
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,10 +15,14 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata = {
-  title: 'Togo Vibe',
-  description: 'Explorez le paysage et la culture du Togo, lieu par lieu.',
-};
+export async function generateMetadata() {
+  const t = await getDictionary();
+
+  return {
+    title: { default: 'Togo Vibe', template: '%s | Togo Vibe' },
+    description: t.meta.description,
+  };
+}
 export async function generateStaticParams() {
   return [{ lang: 'fr' }, { lang: 'en' }];
 }
