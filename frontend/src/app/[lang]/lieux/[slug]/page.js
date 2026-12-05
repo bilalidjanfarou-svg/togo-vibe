@@ -41,7 +41,7 @@ async function Fiche({ params }) {
 
       <h2 className="mt-10 text-2xl font-semibold text-[#0F3D2E]">{t.fiche.paysage}</h2>
       <p className="mt-2">{lieu.description_paysage || t.commun.aVenir}</p>
-
+      <BlocSignalement chemin={`/lieux/${slug}`} />
       <h2 className="mt-10 text-2xl font-semibold text-[#0F3D2E]">{t.fiche.pratiques}</h2>
       {lieu.pratiques.length === 0 ? (
         <p className="mt-2 text-[#4F5A54]">{t.fiche.aucunePratique}</p>
@@ -118,7 +118,7 @@ export default async function LieuPage({ params }) {
         <Link href="/lieux" className="text-sm text-[#A9402B]">{t.fiche.retour}</Link>
         <Suspense fallback={<p className="mt-6">{t.fiche.chargement}</p>}>
           <Fiche params={params} />
-          <BlocSignalement chemin={`/lieux/${slug}`} />
+          
         </Suspense>
       </section>
     </main>

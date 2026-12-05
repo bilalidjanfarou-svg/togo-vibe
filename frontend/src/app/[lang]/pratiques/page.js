@@ -67,6 +67,7 @@ async function Guide({ searchParams }) {
           ))}
         </div>
       )}
+      <BlocSignalement chemin="/pratiques" />
     </>
   );
 }
@@ -86,7 +87,7 @@ export default async function PratiquesPage({ searchParams }) {
         <p className="mt-2 text-[#4F5A54]">{t.pratiques.intro}</p>
         <Suspense fallback={<p className="mt-6">{t.pratiques.chargement}</p>}>
           <Guide searchParams={searchParams} />
-          <BlocSignalement chemin="/pratiques" />
+          
         </Suspense>
       </section>
     </main>

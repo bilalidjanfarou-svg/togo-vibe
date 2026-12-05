@@ -92,6 +92,7 @@ async function Region({ params }) {
           ))}
         </div>
       </Section>
+      <BlocSignalement chemin={`/regions/${slug}`} />
     </>
   );
 }
@@ -118,7 +119,6 @@ export default async function RegionPage({ params }) {
         <Link href="/" className="text-sm text-[#A9402B]">{t.commun.accueilLien}</Link>
         <Suspense fallback={<p className="mt-6">{t.regions.chargement}</p>}>
           <Region params={params} />
-          <BlocSignalement chemin={`/regions/${slug}`} />
         </Suspense>
       </section>
     </main>

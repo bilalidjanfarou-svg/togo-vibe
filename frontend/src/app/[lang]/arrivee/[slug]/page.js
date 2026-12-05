@@ -87,6 +87,7 @@ async function Guide({ params }) {
           ))}
         </div>
       )}
+      <BlocSignalement chemin={`/arrivee/${slug}`} />
     </>
   );
 }
@@ -113,7 +114,7 @@ export default async function GuideArriveePage({ params }) {
         <Link href="/arrivee" className="text-sm text-[#A9402B]">{t.arrivee.retour}</Link>
         <Suspense fallback={<p className="mt-6">{t.arrivee.chargementGuide}</p>}>
           <Guide params={params} />
-          <BlocSignalement chemin={`/arrivee/${slug}`} />
+        
         </Suspense>
       </section>
     </main>
