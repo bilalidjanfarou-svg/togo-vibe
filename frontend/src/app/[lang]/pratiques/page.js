@@ -4,6 +4,7 @@ import { apiGetAll } from '@/lib/api';
 import { getDictionary } from '@/lib/dictionnaires';
 import Etiquette from '@/components/Etiquette';
 
+
 const CATEGORIES = ['salutations', 'repas', 'tenue', 'marches', 'respect', 'sacre'];
 
 function Onglets({ active, t }) {
@@ -67,6 +68,11 @@ async function Guide({ searchParams }) {
       )}
     </>
   );
+}
+
+export async function generateMetadata() {
+  const t = await getDictionary();
+  return { title: t.pratiques.titre, alternates: await alternatesCourants('/pratiques') };
 }
 
 export default async function PratiquesPage({ searchParams }) {

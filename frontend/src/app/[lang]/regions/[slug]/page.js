@@ -1,7 +1,7 @@
 import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import Link from '@/components/LienLocal';
-import { apiGet, apiGetAll } from '@/lib/api';
+import { apiGet, apiGetAll, apiGetPour } from '@/lib/api';
 import { getDictionary } from '@/lib/dictionnaires';
 import Etiquette from '@/components/Etiquette';
 
@@ -93,6 +93,19 @@ async function Region({ params }) {
       </Section>
     </>
   );
+}
+
+export async function generateMetadata({ params }) {
+  'use cache';
+  const { lang: langue, slug } = await params;
+  const region = await apiGetPour(langue, `/regions/${slug}/`);
+  if (!region) return {};
+
+  return {
+    title: region.nom,
+    description: resume(region.description),
+    alternates: alternates(`/regions/${slug}`, langue),
+  };
 }
 
 export default async function RegionPage({ params }) {

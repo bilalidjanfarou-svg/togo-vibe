@@ -2,7 +2,7 @@ import { Suspense } from 'react';
 import Link from '@/components/LienLocal';
 import { apiGet } from '@/lib/api';
 import { getDictionary } from '@/lib/dictionnaires';
-
+import { alternatesCourants } from '@/lib/seo';
 async function Regions() {
   const data = await apiGet('/regions/');
 
@@ -41,6 +41,9 @@ async function Essentiel() {
       ))}
     </div>
   );
+}
+export async function generateMetadata() {
+  return { alternates: await alternatesCourants('/') };
 }
 
 export default async function Home() {

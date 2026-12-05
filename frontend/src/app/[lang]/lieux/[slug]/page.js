@@ -1,7 +1,7 @@
 import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import Link from '@/components/LienLocal';
-import { apiGet } from '@/lib/api';
+import { apiGet, apiGetPour } from '@/lib/api';
 import { getDictionary } from '@/lib/dictionnaires';
 import Etiquette from '@/components/Etiquette';
 
@@ -88,6 +88,25 @@ async function Fiche({ params }) {
       <p className="mt-2">{lieu.infos_pratiques || t.commun.aVenir}</p>
     </>
   );
+}
+
+export async function generateMetadata({ params }) {
+  'use cache';
+  const { lang: langue, slug } = await params;
+  const lieu = await apiGetPour(langue, `/lieux/${slug}/`);
+  if (!lieu) return {};
+
+  const description = resume(lieu.description_paysage);
+  return {
+    title: lieu.nom,
+    description,
+    alternates: alternates(`/lieux/${slug}`, langue),
+    openGraph: {
+      title: lieu.nom,
+      description,
+      images: lieu.image ? [lieu.image] : [],
+    },
+  };
 }
 
 export default async function LieuPage({ params }) {

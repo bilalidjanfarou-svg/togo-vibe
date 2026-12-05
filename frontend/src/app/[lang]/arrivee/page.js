@@ -4,6 +4,7 @@ import { apiGet } from '@/lib/api';
 import { getDictionary } from '@/lib/dictionnaires';
 import Etiquette from '@/components/Etiquette';
 
+
 async function Points() {
   const t = await getDictionary();
   const data = await apiGet('/points-entree/');
@@ -27,6 +28,11 @@ async function Points() {
       ))}
     </div>
   );
+}
+
+export async function generateMetadata() {
+  const t = await getDictionary();
+  return { title: t.arrivee.titre, alternates: await alternatesCourants('/arrivee') };
 }
 
 export default async function ArriveePage() {

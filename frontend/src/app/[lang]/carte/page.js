@@ -33,6 +33,11 @@ async function Carte() {
   );
 }
 
+export async function generateMetadata() {
+  const t = await getDictionary();
+  return { title: t.carte.titre, alternates: await alternatesCourants('/carte') };
+}
+
 export default async function CartePage() {
   const t = await getDictionary();
 

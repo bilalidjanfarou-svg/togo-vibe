@@ -1,7 +1,7 @@
 import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import Link from '@/components/LienLocal';
-import { apiGet } from '@/lib/api';
+import { apiGet, apiGetPour } from '@/lib/api';
 import { getDictionary } from '@/lib/dictionnaires';
 import Etiquette from '@/components/Etiquette';
 
@@ -88,6 +88,19 @@ async function Guide({ params }) {
       )}
     </>
   );
+}
+
+export async function generateMetadata({ params }) {
+  'use cache';
+  const { lang: langue, slug } = await params;
+  const point = await apiGetPour(langue, `/points-entree/${slug}/`);
+  if (!point) return {};
+
+  return {
+    title: point.nom,
+    description: resume(point.message_bienvenue),
+    alternates: alternates(`/arrivee/${slug}`, langue),
+  };
 }
 
 export default async function GuideArriveePage({ params }) {

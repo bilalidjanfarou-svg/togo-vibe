@@ -81,6 +81,11 @@ async function Lexique({ searchParams }) {
   );
 }
 
+export async function generateMetadata() {
+  const t = await getDictionary();
+  return { title: t.fetes.titre, alternates: await alternatesCourants('/fetes-et-langues') };
+}
+
 export default async function FetesEtLanguesPage({ searchParams }) {
   const t = await getDictionary();
 

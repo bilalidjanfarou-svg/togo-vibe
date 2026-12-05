@@ -17,11 +17,14 @@ async function chargerJson(url) {
   return res.json();
 }
 
-export async function apiGet(path) {
-  const langue = await lang();
+export async function apiGetPour(langue, path) {
   const separateur = path.includes('?') ? '&' : '?';
   const suffixe = langue === 'en' ? `${separateur}lang=en` : '';
   return chargerJson(`${API}${path}${suffixe}`);
+}
+
+export async function apiGet(path) {
+  return apiGetPour(await lang(), path);
 }
 
 export async function apiGetAll(path) {

@@ -127,6 +127,11 @@ async function Lieux({ searchParams }) {
   );
 }
 
+export async function generateMetadata() {
+  const t = await getDictionary();
+  return { title: t.lieux.titre, alternates: await alternatesCourants('/lieux') };
+}
+
 export default async function LieuxPage({ searchParams }) {
   const t = await getDictionary();
 
