@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import Link from '@/components/LienLocal';
 import { apiGet, apiGetPour } from '@/lib/api';
 import { getDictionary } from '@/lib/dictionnaires';
+import { alternates, resume } from '@/lib/seo';
 import Etiquette from '@/components/Etiquette';
 import BlocSignalement from '@/components/BlocSignalement';
 async function Fiche({ params }) {
