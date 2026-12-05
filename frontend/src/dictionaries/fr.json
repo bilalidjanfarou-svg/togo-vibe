@@ -114,6 +114,20 @@
     "accueil": "Retour à l’accueil",
     "lieux": "Voir les lieux"
   },
+    "signalement": {
+    "bouton": "Signaler une erreur",
+    "titre": "Une erreur dans cette page ?",
+    "aide": "Dites-nous ce qui est inexact ou à corriger. Nous vérifions chaque signalement avec des sources locales.",
+    "message": "Votre message",
+    "email": "Votre e-mail (facultatif, pour vous répondre)",
+    "envoyer": "Envoyer",
+    "envoi": "Envoi…",
+    "merci": "Merci ! Votre signalement a bien été envoyé.",
+    "invalide": "Merci d’écrire un message d’au moins 10 caractères.",
+    "trop": "Trop de messages envoyés. Réessayez plus tard.",
+    "erreur": "Une erreur est survenue. Réessayez dans un instant.",
+    "fermer": "Fermer"
+  },
   "categoriesLieu": {
     "nature": "Nature",
     "ville": "Ville",

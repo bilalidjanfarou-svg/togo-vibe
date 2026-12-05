@@ -4,6 +4,7 @@ import Link from '@/components/LienLocal';
 import { apiGet, apiGetPour } from '@/lib/api';
 import { getDictionary } from '@/lib/dictionnaires';
 import Etiquette from '@/components/Etiquette';
+import BlocSignalement from '@/components/BlocSignalement';
 
 async function Guide({ params }) {
   const t = await getDictionary();
@@ -112,6 +113,7 @@ export default async function GuideArriveePage({ params }) {
         <Link href="/arrivee" className="text-sm text-[#A9402B]">{t.arrivee.retour}</Link>
         <Suspense fallback={<p className="mt-6">{t.arrivee.chargementGuide}</p>}>
           <Guide params={params} />
+          <BlocSignalement chemin={`/arrivee/${slug}`} />
         </Suspense>
       </section>
     </main>

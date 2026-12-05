@@ -152,3 +152,28 @@ class PointEntree(models.Model):
 
     def __str__(self):
         return self.nom
+
+class Signalement(models.Model):
+    class Statut(models.TextChoices):
+        NOUVEAU = 'nouveau', 'Nouveau'
+        EN_COURS = 'en_cours', 'En cours'
+        TRAITE = 'traite', 'Traité'
+        REJETE = 'rejete', 'Rejeté'
+
+    page = models.CharField(max_length=300)
+    message = models.TextField(max_length=2000)
+    email = models.EmailField(blank=True)
+    langue = models.CharField(
+        max_length=2, choices=[('fr', 'Français'), ('en', 'English')], default='fr'
+    )
+    statut = models.CharField(max_length=20, choices=Statut.choices, default=Statut.NOUVEAU)
+    note_interne = models.TextField(blank=True)
+    cree_le = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-cree_le']
+        verbose_name = 'signalement'
+        verbose_name_plural = 'signalements'
+
+    def __str__(self):
+        return f'{self.page} ({self.get_statut_display()})'

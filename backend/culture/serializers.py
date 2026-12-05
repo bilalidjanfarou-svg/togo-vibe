@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Region, Lieu, Pratique, Fete, Expression, Plat, PointEntree
+from .models import Region, Lieu, Pratique, Fete, Expression, Plat, PointEntree, Signalement
 
 
 class TraduitSerializer(serializers.ModelSerializer):
@@ -102,3 +102,19 @@ class PointEntreeDetailSerializer(PointEntreeSerializer):
         fields = PointEntreeSerializer.Meta.fields + [
             'pratiques', 'expressions', 'lieux_proches',
         ]
+
+class SignalementCreateSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Signalement
+        fields = ['page', 'message', 'email', 'langue']
+
+    def validate_page(self, value):
+        if not value.startswith('/'):
+            raise serializers.ValidationError('Adresse de page invalide.')
+        return value
+
+    def validate_message(self, value):
+        value = value.strip()
+        if len(value) < 10:
+            raise serializers.ValidationError('Message trop court.')
+        return value

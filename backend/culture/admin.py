@@ -1,8 +1,9 @@
 from django.contrib import admin
-from .models import Region, Lieu, Pratique, Fete, Expression, Plat, PointEntree
+from .models import Region, Lieu, Pratique, Fete, Expression, Plat, PointEntree, Signalement
 
 
 @admin.register(Region)
+
 class RegionAdmin(admin.ModelAdmin):
     list_display = ('nom', 'slug')
     prepopulated_fields = {'slug': ('nom',)}
@@ -49,3 +50,11 @@ class PointEntreeAdmin(admin.ModelAdmin):
     list_filter = ('type',)
     prepopulated_fields = {'slug': ('nom',)}
     filter_horizontal = ('pratiques', 'expressions', 'lieux_proches')
+
+@admin.register(Signalement)
+class SignalementAdmin(admin.ModelAdmin):
+    list_display = ('cree_le', 'page', 'statut')
+    list_filter = ('statut', 'langue')
+    list_editable = ('statut',)
+    search_fields = ('page', 'message')
+    readonly_fields = ('cree_le',)

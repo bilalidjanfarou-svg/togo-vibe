@@ -1,3 +1,4 @@
+from django.urls import path
 from rest_framework.routers import DefaultRouter
 from . import views
 
@@ -10,4 +11,6 @@ router.register('expressions', views.ExpressionViewSet)
 router.register('plats', views.PlatViewSet)
 router.register('points-entree', views.PointEntreeViewSet)
 
-urlpatterns = router.urls
+urlpatterns = router.urls + [
+    path('signalements/', views.SignalementCreateView.as_view()),
+]

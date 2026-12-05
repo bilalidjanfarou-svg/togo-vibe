@@ -4,6 +4,7 @@ import Link from '@/components/LienLocal';
 import { apiGet, apiGetAll, apiGetPour } from '@/lib/api';
 import { getDictionary } from '@/lib/dictionnaires';
 import Etiquette from '@/components/Etiquette';
+import BlocSignalement from '@/components/BlocSignalement';
 
 function Section({ titre, vide, aVenir, children }) {
   return (
@@ -117,6 +118,7 @@ export default async function RegionPage({ params }) {
         <Link href="/" className="text-sm text-[#A9402B]">{t.commun.accueilLien}</Link>
         <Suspense fallback={<p className="mt-6">{t.regions.chargement}</p>}>
           <Region params={params} />
+          <BlocSignalement chemin={`/regions/${slug}`} />
         </Suspense>
       </section>
     </main>

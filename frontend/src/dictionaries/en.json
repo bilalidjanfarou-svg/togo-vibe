@@ -114,6 +114,20 @@
     "accueil": "Back to home",
     "lieux": "See the places"
   },
+    "signalement": {
+    "bouton": "Report an error",
+    "titre": "An error on this page?",
+    "aide": "Tell us what is inaccurate or needs fixing. We check every report with local sources.",
+    "message": "Your message",
+    "email": "Your email (optional, so we can reply)",
+    "envoyer": "Send",
+    "envoi": "Sending…",
+    "merci": "Thank you! Your report has been sent.",
+    "invalide": "Please write a message of at least 10 characters.",
+    "trop": "Too many messages sent. Please try again later.",
+    "erreur": "Something went wrong. Please try again in a moment.",
+    "fermer": "Close"
+  },
   "categoriesLieu": {
     "nature": "Nature",
     "ville": "City",

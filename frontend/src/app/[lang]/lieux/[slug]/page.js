@@ -4,7 +4,7 @@ import Link from '@/components/LienLocal';
 import { apiGet, apiGetPour } from '@/lib/api';
 import { getDictionary } from '@/lib/dictionnaires';
 import Etiquette from '@/components/Etiquette';
-
+import BlocSignalement from '@/components/BlocSignalement';
 async function Fiche({ params }) {
   const t = await getDictionary();
   const { slug } = await params;
@@ -118,6 +118,7 @@ export default async function LieuPage({ params }) {
         <Link href="/lieux" className="text-sm text-[#A9402B]">{t.fiche.retour}</Link>
         <Suspense fallback={<p className="mt-6">{t.fiche.chargement}</p>}>
           <Fiche params={params} />
+          <BlocSignalement chemin={`/lieux/${slug}`} />
         </Suspense>
       </section>
     </main>

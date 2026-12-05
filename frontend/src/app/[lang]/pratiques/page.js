@@ -3,6 +3,7 @@ import Link from '@/components/LienLocal';
 import { apiGetAll } from '@/lib/api';
 import { getDictionary } from '@/lib/dictionnaires';
 import Etiquette from '@/components/Etiquette';
+import BlocSignalement from '@/components/BlocSignalement';
 
 
 const CATEGORIES = ['salutations', 'repas', 'tenue', 'marches', 'respect', 'sacre'];
@@ -85,6 +86,7 @@ export default async function PratiquesPage({ searchParams }) {
         <p className="mt-2 text-[#4F5A54]">{t.pratiques.intro}</p>
         <Suspense fallback={<p className="mt-6">{t.pratiques.chargement}</p>}>
           <Guide searchParams={searchParams} />
+          <BlocSignalement chemin="/pratiques" />
         </Suspense>
       </section>
     </main>

@@ -1,5 +1,5 @@
 from django.test import TestCase
-from .models import Region, Lieu, Pratique, Expression
+from .models import Region, Lieu, Pratique, Expression, Signalement
 
 
 class ApiTests(TestCase):
@@ -47,3 +47,32 @@ class ApiTests(TestCase):
         detail = self.client.get('/api/lieux/mont-agou/?lang=en').json()
         self.assertEqual(detail['region_nom'], 'Plateaux Region')
         self.assertEqual(detail['nom'], 'Mont Agou')
+
+
+    class SignalementTests(TestCase):
+        URL = '/api/signalements/'
+
+        def test_creation(self):
+            r = self.client.post(self.URL, {
+                'page': '/fr/lieux/mont-agou',
+                'message': 'Le nom est mal écrit sur cette fiche.',
+                'langue': 'fr',
+            })
+            self.assertEqual(r.status_code, 201)
+            self.assertEqual(Signalement.objects.count(), 1)
+            self.assertEqual(Signalement.objects.first().statut, 'nouveau')
+
+        def test_message_trop_court(self):
+            r = self.client.post(self.URL, {'page': '/fr', 'message': 'court', 'langue': 'fr'})
+            self.assertEqual(r.status_code, 400)
+            self.assertEqual(Signalement.objects.count(), 0)
+
+        def test_champ_piege_rempli_par_un_robot(self):
+            r = self.client.post(self.URL, {
+                'page': '/fr',
+                'message': 'Message envoyé par un robot.',
+                'langue': 'fr',
+                'site_web': 'http://spam.example',
+            })
+            self.assertEqual(r.status_code, 201)
+            self.assertEqual(Signalement.objects.count(), 0)
