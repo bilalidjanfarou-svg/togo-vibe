@@ -29,7 +29,7 @@ function entrees(chemin) {
 }
 
 export default async function sitemap() {
-  const statiques = ['/', '/carte', '/lieux', '/pratiques', '/fetes-et-langues', '/arrivee'];
+  const statiques = ['/', '/carte', '/lieux', '/pratiques', '/fetes-et-langues', '/arrivee', '/confidentialite'];
   const [lieux, regions, points] = await Promise.all([
     tousLesSlugs('/lieux/'),
     tousLesSlugs('/regions/'),
@@ -42,6 +42,8 @@ export default async function sitemap() {
     ...regions.map((s) => `/regions/${s}`),
     ...points.map((s) => `/arrivee/${s}`),
   ];
+
+  
 
   return chemins.flatMap(entrees);
 }

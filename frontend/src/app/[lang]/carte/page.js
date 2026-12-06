@@ -3,6 +3,7 @@ import { lang } from 'next/root-params';
 import Link from '@/components/LienLocal';
 import { apiGetAll } from '@/lib/api';
 import { getDictionary } from '@/lib/dictionnaires';
+import { alternatesCourants } from '@/lib/seo';
 import CarteLieuxClient from '@/components/CarteLieuxClient';
 
 async function Carte() {
@@ -22,22 +23,16 @@ async function Carte() {
       <p className="mt-2 text-[#4F5A54]">
         {lieux.length} {t.carte.compte}
       </p>
-      <div className="mt-6 h-[560px] overflow-hidden rounded-xl border border-[#E5DCC8]">
+      <div
+        role="region"
+        aria-label={t.carte.titre}
+        className="mt-6 h-[560px] overflow-hidden rounded-xl border border-[#E5DCC8]"
+      >
         <CarteLieuxClient
           lieux={lieux}
           langue={langue}
           voirFiche={t.carte.voirFiche}
         />
-      </div>
-    </>
-  );
-}
-
-export async function generateMetadata() {
-        aria-label={t.carte.titre}
-        className="mt-6 h-[560px] overflow-hidden rounded-xl border border-[#E5DCC8]"
-      
-        
       </div>
     </>
   );

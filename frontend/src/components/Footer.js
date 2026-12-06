@@ -1,3 +1,4 @@
+import Link from '@/components/LienLocal';
 import { getDictionary } from '@/lib/dictionnaires';
 
 export default async function Footer() {
@@ -9,6 +10,11 @@ export default async function Footer() {
         <p className="font-semibold text-[#0F3D2E]">Togo Vibe</p>
         <p className="mt-1">{t.footer.texte}</p>
         <p className="mt-1">{t.footer.carte}</p>
+        <p className="mt-3">
+          <Link href="/confidentialite" className="font-semibold text-[#A9402B] underline">
+            {t.footer.confidentialite}
+          </Link>
+        </p>
       </div>
     </footer>
   );

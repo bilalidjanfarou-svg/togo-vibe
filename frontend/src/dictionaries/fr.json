@@ -9,7 +9,8 @@
   },
   "footer": {
     "texte": "Explorer le Togo, lieu par lieu. Les contenus marqués « À valider » sont en cours de vérification avec des sources locales.",
-    "carte": "Fond de carte © contributeurs OpenStreetMap."
+    "carte": "Fond de carte © contributeurs OpenStreetMap.",
+    "confidentialite": "Confidentialité et mentions légales"
   },
   "meta": {
     "description": "Explorez le paysage et la culture du Togo, lieu par lieu."
@@ -135,6 +136,59 @@
     "ville": "Ville",
     "culturel": "Site culturel",
     "marche": "Marché"
+  },
+    "confidentialite": {
+    "titre": "Confidentialité et mentions légales",
+    "miseAJour": "Dernière mise à jour : décembre 2026",
+    "intro": "Cette page explique quelles informations Togo Vibe collecte, pourquoi, et comment vous pouvez exercer vos droits.",
+    "sections": [
+      {
+        "titre": "Éditeur du site",
+        "paragraphes": [
+          "Togo Vibe est édité par [NOM OU STRUCTURE À COMPLÉTER], [VILLE], Togo.",
+          "Contact : [ADRESSE E-MAIL À COMPLÉTER]. Hébergeur du site : [NOM ET PAYS DE L’HÉBERGEUR À COMPLÉTER]."
+        ]
+      },
+      {
+        "titre": "Les informations que nous collectons",
+        "paragraphes": [
+          "Si vous utilisez le formulaire « Signaler une erreur », nous enregistrons votre message, l’adresse de la page concernée, la langue du site et la date d’envoi. Votre adresse e-mail est facultative : nous l’enregistrons seulement si vous la donnez.",
+          "Le site ne demande aucun compte. Nous n’utilisons ni cookies publicitaires, ni outil de suivi d’audience, ni publicité.",
+          "Comme tout serveur web, nos serveurs peuvent conserver des informations techniques (adresse IP, date, page demandée) dans des journaux de fonctionnement. Nous utilisons l’adresse IP pour limiter les envois abusifs du formulaire."
+        ]
+      },
+      {
+        "titre": "Pourquoi nous les utilisons",
+        "paragraphes": [
+          "Vos messages servent uniquement à vérifier et corriger le contenu du site, et à vous répondre si vous avez laissé votre adresse e-mail. Nous ne les vendons pas et nous ne les utilisons pas à des fins publicitaires."
+        ]
+      },
+      {
+        "titre": "Durée de conservation",
+        "paragraphes": [
+          "Les signalements sont conservés [DURÉE À DÉCIDER, par exemple 12 mois] après leur traitement, puis supprimés."
+        ]
+      },
+      {
+        "titre": "Services extérieurs",
+        "paragraphes": [
+          "La carte affiche des fonds de carte fournis par OpenStreetMap. En consultant la carte, votre navigateur contacte leurs serveurs, qui reçoivent notamment votre adresse IP. Les textes et les photos du site sont servis par nos propres serveurs."
+        ]
+      },
+      {
+        "titre": "Vos droits",
+        "paragraphes": [
+          "Conformément à la loi n° 2019-014 du 29 octobre 2019 relative à la protection des données à caractère personnel, vous pouvez demander l’accès à vos données, leur rectification ou leur suppression en écrivant à [ADRESSE E-MAIL À COMPLÉTER].",
+          "Vous pouvez aussi saisir l’Instance de protection des données à caractère personnel (IPDCP) du Togo."
+        ]
+      },
+      {
+        "titre": "Le contenu du site",
+        "paragraphes": [
+          "Le contenu culturel est en cours de vérification avec des sources locales. Les éléments marqués « À valider » peuvent contenir des erreurs : merci de nous les signaler. Les photos sont publiées avec le crédit de leur auteur."
+        ]
+      }
+    ]
   },
   "categoriesPratique": {
     "salutations": "Salutations",

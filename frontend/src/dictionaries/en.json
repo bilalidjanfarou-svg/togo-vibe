@@ -9,7 +9,8 @@
   },
   "footer": {
     "texte": "Exploring Togo, place by place. Content marked “To be verified” is still being checked with local sources.",
-    "carte": "Map data © OpenStreetMap contributors."
+    "carte": "Map data © OpenStreetMap contributors.",
+    "confidentialite": "Privacy and legal notice"
   },
   "meta": {
     "description": "Explore Togo’s landscapes and culture, place by place."
@@ -135,6 +136,59 @@
     "ville": "City",
     "culturel": "Cultural site",
     "marche": "Market"
+  },
+    "confidentialite": {
+    "titre": "Privacy and legal notice",
+    "miseAJour": "Last updated: December 2026",
+    "intro": "This page explains what information Togo Vibe collects, why, and how you can exercise your rights.",
+    "sections": [
+      {
+        "titre": "Publisher",
+        "paragraphes": [
+          "Togo Vibe is published by [NAME OR ORGANISATION TO COMPLETE], [CITY], Togo.",
+          "Contact: [EMAIL ADDRESS TO COMPLETE]. Website host: [HOST NAME AND COUNTRY TO COMPLETE]."
+        ]
+      },
+      {
+        "titre": "Information we collect",
+        "paragraphes": [
+          "If you use the “Report an error” form, we store your message, the address of the page concerned, the site language and the date you sent it. Your email address is optional: we only store it if you provide it.",
+          "The site does not ask you to create an account. We do not use advertising cookies, audience tracking tools or advertising.",
+          "Like any web server, our servers may keep technical information (IP address, date, requested page) in operating logs. We use the IP address to limit abusive use of the form."
+        ]
+      },
+      {
+        "titre": "Why we use it",
+        "paragraphes": [
+          "Your messages are used only to check and correct the content of the site, and to reply to you if you left your email address. We do not sell them and we do not use them for advertising."
+        ]
+      },
+      {
+        "titre": "How long we keep it",
+        "paragraphes": [
+          "Reports are kept for [PERIOD TO DECIDE, for example 12 months] after they have been handled, then deleted."
+        ]
+      },
+      {
+        "titre": "Outside services",
+        "paragraphes": [
+          "The map displays base maps provided by OpenStreetMap. When you view the map, your browser contacts their servers, which receive your IP address among other things. The texts and photos of the site are served by our own servers."
+        ]
+      },
+      {
+        "titre": "Your rights",
+        "paragraphes": [
+          "Under Law No. 2019-014 of 29 October 2019 on the protection of personal data, you can ask to access, correct or delete your data by writing to [EMAIL ADDRESS TO COMPLETE].",
+          "You can also contact Togo’s personal data protection authority (IPDCP)."
+        ]
+      },
+      {
+        "titre": "Site content",
+        "paragraphes": [
+          "The cultural content is still being checked with local sources. Items marked “To be verified” may contain errors: please report them to us. Photos are published with their author’s credit."
+        ]
+      }
+    ]
   },
   "categoriesPratique": {
     "salutations": "Greetings",
