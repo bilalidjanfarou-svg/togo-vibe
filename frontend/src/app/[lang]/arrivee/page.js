@@ -3,6 +3,7 @@ import Link from '@/components/LienLocal';
 import { apiGet } from '@/lib/api';
 import { getDictionary } from '@/lib/dictionnaires';
 import Etiquette from '@/components/Etiquette';
+import { alternatesCourants } from '@/lib/seo';
 
 
 async function Points() {

@@ -4,6 +4,7 @@ import Link from '@/components/LienLocal';
 import { apiGet, apiGetAll } from '@/lib/api';
 import { getDictionary } from '@/lib/dictionnaires';
 import Etiquette from '@/components/Etiquette';
+import { alternatesCourants } from '@/lib/seo';
 
 const CATEGORIES = ['nature', 'ville', 'culturel', 'marche'];
 

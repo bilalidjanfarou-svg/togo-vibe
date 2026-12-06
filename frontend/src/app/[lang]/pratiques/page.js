@@ -4,6 +4,7 @@ import { apiGetAll } from '@/lib/api';
 import { getDictionary } from '@/lib/dictionnaires';
 import Etiquette from '@/components/Etiquette';
 import BlocSignalement from '@/components/BlocSignalement';
+import { alternatesCourants } from '@/lib/seo';
 
 
 const CATEGORIES = ['salutations', 'repas', 'tenue', 'marches', 'respect', 'sacre'];
