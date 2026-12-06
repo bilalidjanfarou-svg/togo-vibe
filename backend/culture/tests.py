@@ -13,6 +13,7 @@ class ApiTests(TestCase):
         )
         Expression.objects.create(langue='ewe', texte='Akpé', traduction='Merci')
 
+    
     def test_liste_regions(self):
         r = self.client.get('/api/regions/')
         self.assertEqual(r.status_code, 200)
@@ -48,6 +49,25 @@ class ApiTests(TestCase):
         self.assertEqual(detail['region_nom'], 'Plateaux Region')
         self.assertEqual(detail['nom'], 'Mont Agou')
 
+    def test_photo_non_verifiee_masquee(self):
+        self.lieu.image = 'lieux/test.jpg'
+        self.lieu.image_credit = 'Auteur'
+        self.lieu.image_licence = 'CC BY-SA 4.0'
+        self.lieu.image_source_url = 'http://example.com'
+        self.lieu.save()
+
+        detail = self.client.get('/api/lieux/mont-agou/').json()
+        self.assertIsNone(detail['image'])
+        self.assertEqual(detail['image_credit'], '')
+        self.assertEqual(detail['image_licence'], '')
+        self.assertEqual(detail['image_source_url'], '')
+
+        self.lieu.image_verifiee = True
+        self.lieu.save()
+
+        detail = self.client.get('/api/lieux/mont-agou/').json()
+        self.assertIn('lieux/test.jpg', detail['image'])
+        self.assertEqual(detail['image_credit'], 'Auteur')
 
     class SignalementTests(TestCase):
         URL = '/api/signalements/'

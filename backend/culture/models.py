@@ -37,7 +37,18 @@ class Lieu(models.Model):
     image_credit = models.CharField(
         max_length=200, blank=True, help_text='Auteur ou source de la photo'
     )
-
+    image_licence = models.CharField(
+        max_length=100,
+        blank=True,
+        help_text='Ex. : Photo personnelle, CC BY-SA 4.0, Autorisation écrite',
+    )
+    image_source_url = models.URLField(
+        blank=True, help_text='Adresse de la page d’origine (utile pour vos archives)'
+    )
+    image_verifiee = models.BooleanField(
+        default=False,
+        help_text='Cochez seulement quand le droit d’utiliser cette photo est confirmé',
+    )
     class Meta:
         ordering = ['nom']
         verbose_name_plural = 'lieux'

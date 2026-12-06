@@ -35,6 +35,19 @@ async function Fiche({ params }) {
           {lieu.image_credit && (
             <figcaption className="mt-1 text-xs text-[#4F5A54]">
               {t.commun.photo} {lieu.image_credit}
+              {lieu.image_licence ? `, ${lieu.image_licence}` : ''}
+            </figcaption>
+          )}
+          {lieu.image_source_url && (
+            <figcaption className="mt-1 text-xs text-[#4F5A54]">
+              <a
+                href={lieu.image_source_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline"
+              >
+                {t.commun.source}
+              </a>
             </figcaption>
           )}
         </figure>

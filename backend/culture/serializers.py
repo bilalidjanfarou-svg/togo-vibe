@@ -59,6 +59,11 @@ class LieuSerializer(TraduitSerializer):
         data = super().to_representation(instance)
         if self._anglais() and instance.region.nom_en:
             data['region_nom'] = instance.region.nom_en
+        if not instance.image_verifiee:
+            data['image'] = None
+            data['image_credit'] = ''
+            data['image_licence'] = ''
+            data['image_source_url'] = ''
         return data
 
 

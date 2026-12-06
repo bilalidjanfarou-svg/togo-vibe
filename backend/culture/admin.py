@@ -11,11 +11,27 @@ class RegionAdmin(admin.ModelAdmin):
 
 @admin.register(Lieu)
 class LieuAdmin(admin.ModelAdmin):
-    list_display = ('nom', 'region', 'categorie')
-    list_filter = ('region', 'categorie')
+    list_display = ('nom', 'region', 'categorie', 'image_verifiee')
+    list_filter = ('region', 'categorie', 'image_verifiee')
     search_fields = ('nom',)
     prepopulated_fields = {'slug': ('nom',)}
-
+    fieldsets = (
+        (None, {
+            'fields': ('nom', 'slug', 'region', 'categorie', 'latitude', 'longitude'),
+        }),
+        ('Textes en français', {
+            'fields': ('description_paysage', 'infos_pratiques'),
+        }),
+        ('Textes en anglais', {
+            'fields': ('nom_en', 'description_paysage_en', 'infos_pratiques_en'),
+        }),
+        ('Photo', {
+            'fields': (
+                'image', 'image_credit', 'image_licence',
+                'image_source_url', 'image_verifiee',
+            ),
+        }),
+    )
 
 @admin.register(Pratique)
 class PratiqueAdmin(admin.ModelAdmin):
