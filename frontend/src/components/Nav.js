@@ -19,7 +19,16 @@ export default async function Nav() {
 
   return (
     <header className="border-b border-[#E5DCC8] bg-[#FBF6EC]">
-      <nav className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 py-4">
+      <a
+        href="#contenu"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:font-semibold focus:text-[#0F3D2E]"
+      >
+        {t.commun.passerAuContenu}
+      </a>
+      <nav
+        aria-label={t.commun.menu}
+        className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 py-4"
+      >
         <Link href="/" className="text-xl font-bold text-[#0F3D2E]">
           Togo Vibe
         </Link>

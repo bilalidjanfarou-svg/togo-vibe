@@ -22,7 +22,9 @@
     "regionNom": "Région {nom}",
     "aFaire": "À FAIRE",
     "aEviter": "À ÉVITER",
-    "photo": "Photo :"
+    "photo": "Photo :",
+    "passerAuContenu": "Aller au contenu",
+    "menu": "Navigation principale"
   },
   "accueil": {
     "badge": "Bienvenue au Togo",

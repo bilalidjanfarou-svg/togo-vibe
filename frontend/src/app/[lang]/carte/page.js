@@ -34,6 +34,16 @@ async function Carte() {
 }
 
 export async function generateMetadata() {
+        aria-label={t.carte.titre}
+        className="mt-6 h-[560px] overflow-hidden rounded-xl border border-[#E5DCC8]"
+      
+        
+      </div>
+    </>
+  );
+}
+
+export async function generateMetadata() {
   const t = await getDictionary();
   return { title: t.carte.titre, alternates: await alternatesCourants('/carte') };
 }

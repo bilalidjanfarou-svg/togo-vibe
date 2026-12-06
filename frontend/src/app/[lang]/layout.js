@@ -25,7 +25,7 @@ export default async function RootLayout({ children }) {
     <html lang={await lang()} className="h-full antialiased">
       <body className="flex min-h-full flex-col">
         <Nav />
-        {children}
+        <div id="contenu">{children}</div>
         <Footer />
       </body>
     </html>
