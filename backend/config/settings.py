@@ -143,6 +143,29 @@ STORAGES = {
     'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},
     'staticfiles': {'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage'},
 }
+
+BUCKET = config('STORAGE_BUCKET_NAME', default='')
+
+if BUCKET:
+    STORAGES['default'] = {
+        'BACKEND': 'storages.backends.s3.S3Storage',
+        'OPTIONS': {
+            'bucket_name': BUCKET,
+            'endpoint_url': config('STORAGE_ENDPOINT_URL', default='') or None,
+            'access_key': config('STORAGE_ACCESS_KEY'),
+            'secret_key': config('STORAGE_SECRET_KEY'),
+            'region_name': config('STORAGE_REGION', default='auto'),
+            'custom_domain': config('STORAGE_PUBLIC_DOMAIN', default='') or None,
+            'querystring_auth': False,
+            'file_overwrite': False,
+        },
+    }
+elif not DEBUG:
+    import warnings
+    warnings.warn(
+        'Aucun stockage externe configuré : les photos envoyées seront perdues '
+        'à chaque redéploiement.'
+    )
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
