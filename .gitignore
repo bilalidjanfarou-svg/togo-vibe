@@ -9,3 +9,4 @@ node_modules/
 .DS_Store
 staticfiles/
 backend/media/
+backend/backups/
