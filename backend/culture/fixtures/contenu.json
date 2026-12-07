@@ -1,0 +1,229 @@
+[
+{
+  "model": "culture.region",
+  "pk": 1,
+  "fields": {
+    "nom": "Maritime",
+    "slug": "maritime",
+    "description": "Côte, lagunes et Lomé",
+    "nom_en": "",
+    "description_en": ""
+  }
+},
+{
+  "model": "culture.region",
+  "pk": 2,
+  "fields": {
+    "nom": "Plateaux",
+    "slug": "plateaux",
+    "description": "Collines, forêts et Mont Agou",
+    "nom_en": "",
+    "description_en": ""
+  }
+},
+{
+  "model": "culture.region",
+  "pk": 3,
+  "fields": {
+    "nom": "Centrale",
+    "slug": "centrale",
+    "description": "Carrefour entre le sud et le nord",
+    "nom_en": "",
+    "description_en": ""
+  }
+},
+{
+  "model": "culture.region",
+  "pk": 4,
+  "fields": {
+    "nom": "Kara",
+    "slug": "kara",
+    "description": "Montagnes et traditions kabyè",
+    "nom_en": "",
+    "description_en": ""
+  }
+},
+{
+  "model": "culture.region",
+  "pk": 5,
+  "fields": {
+    "nom": "Savane",
+    "slug": "savane",
+    "description": "Savane et architecture du Nord",
+    "nom_en": "",
+    "description_en": ""
+  }
+},
+{
+  "model": "culture.region",
+  "pk": 6,
+  "fields": {
+    "nom": "Savanes",
+    "slug": "savanes",
+    "description": "Savane et architecture du Nord",
+    "nom_en": "",
+    "description_en": ""
+  }
+},
+{
+  "model": "culture.lieu",
+  "pk": 1,
+  "fields": {
+    "nom": "Lomé",
+    "slug": "lome",
+    "region": 1,
+    "categorie": "ville",
+    "description_paysage": "[À rédiger]",
+    "infos_pratiques": "",
+    "nom_en": "",
+    "description_paysage_en": "",
+    "infos_pratiques_en": "",
+    "latitude": 6.1725,
+    "longitude": 1.2314,
+    "image_url": "",
+    "image": "",
+    "image_credit": "",
+    "image_licence": "",
+    "image_source_url": "",
+    "image_verifiee": false
+  }
+},
+{
+  "model": "culture.lieu",
+  "pk": 2,
+  "fields": {
+    "nom": "Mont Agou",
+    "slug": "mont-agou",
+    "region": 2,
+    "categorie": "nature",
+    "description_paysage": "[À rédiger]",
+    "infos_pratiques": "",
+    "nom_en": "",
+    "description_paysage_en": "",
+    "infos_pratiques_en": "",
+    "latitude": 6.85,
+    "longitude": 0.75,
+    "image_url": "",
+    "image": "",
+    "image_credit": "",
+    "image_licence": "",
+    "image_source_url": "",
+    "image_verifiee": false
+  }
+},
+{
+  "model": "culture.lieu",
+  "pk": 3,
+  "fields": {
+    "nom": "Kara",
+    "slug": "kara-ville",
+    "region": 4,
+    "categorie": "ville",
+    "description_paysage": "[À rédiger]",
+    "infos_pratiques": "",
+    "nom_en": "",
+    "description_paysage_en": "",
+    "infos_pratiques_en": "",
+    "latitude": 9.5511,
+    "longitude": 1.1861,
+    "image_url": "",
+    "image": "",
+    "image_credit": "",
+    "image_licence": "",
+    "image_source_url": "",
+    "image_verifiee": false
+  }
+},
+{
+  "model": "culture.lieu",
+  "pk": 4,
+  "fields": {
+    "nom": "Dapaong",
+    "slug": "dapaong",
+    "region": 6,
+    "categorie": "ville",
+    "description_paysage": "[À rédiger]",
+    "infos_pratiques": "",
+    "nom_en": "",
+    "description_paysage_en": "",
+    "infos_pratiques_en": "",
+    "latitude": 10.862,
+    "longitude": 0.208,
+    "image_url": "",
+    "image": "",
+    "image_credit": "",
+    "image_licence": "",
+    "image_source_url": "",
+    "image_verifiee": false
+  }
+},
+{
+  "model": "culture.pratique",
+  "pk": 1,
+  "fields": {
+    "titre": "Saluer avant de demander",
+    "categorie": "salutations",
+    "a_faire": "Saluer chacun avant de poser une question.",
+    "a_eviter": "Aborder quelqu’un sans salutation.",
+    "titre_en": "",
+    "a_faire_en": "",
+    "a_eviter_en": "",
+    "region": null,
+    "lieu": null,
+    "valide": false
+  }
+},
+{
+  "model": "culture.fete",
+  "pk": 1,
+  "fields": {
+    "nom": "Evala",
+    "peuple": "Kabyè",
+    "periode": "[À préciser]",
+    "description": "",
+    "nom_en": "",
+    "periode_en": "",
+    "description_en": "",
+    "region": 4,
+    "lieu": null,
+    "valide": false
+  }
+},
+{
+  "model": "culture.fete",
+  "pk": 2,
+  "fields": {
+    "nom": "Epe-Ekpe",
+    "peuple": "Guin",
+    "periode": "[À préciser]",
+    "description": "",
+    "nom_en": "",
+    "periode_en": "",
+    "description_en": "",
+    "region": 1,
+    "lieu": null,
+    "valide": false
+  }
+},
+{
+  "model": "culture.expression",
+  "pk": 1,
+  "fields": {
+    "langue": "ewe",
+    "texte": "Akpé",
+    "traduction": "Merci",
+    "traduction_en": "",
+    "valide": false
+  }
+},
+{
+  "model": "culture.plat",
+  "pk": 1,
+  "fields": {
+    "nom": "Akoumé",
+    "description": "[À rédiger]",
+    "description_en": "",
+    "region": null
+  }
+}
+]
