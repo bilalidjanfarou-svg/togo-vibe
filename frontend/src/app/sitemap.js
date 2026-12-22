@@ -29,7 +29,7 @@ function entrees(chemin) {
 }
 
 export default async function sitemap() {
-  const statiques = ['/', '/carte', '/lieux', '/pratiques', '/fetes-et-langues', '/arrivee', '/confidentialite'];
+  const statiques = ['/', '/carte', '/lieux', '/pratiques', '/fetes-et-langues', '/arrivee', '/confidentialite', '/credits-photos'];
   const [lieux, regions, points] = await Promise.all([
     tousLesSlugs('/lieux/'),
     tousLesSlugs('/regions/'),

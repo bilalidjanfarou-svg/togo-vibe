@@ -10,7 +10,8 @@
   "footer": {
     "texte": "Exploring Togo, place by place. Content marked “To be verified” is still being checked with local sources.",
     "carte": "Map data © OpenStreetMap contributors.",
-    "confidentialite": "Privacy and legal notice"
+    "confidentialite": "Privacy and legal notice",
+    "credits": "Photo credits"
   },
   "meta": {
     "description": "Explore Togo’s landscapes and culture, place by place."
@@ -62,7 +63,8 @@
     "fetes": "Related festivals",
     "aucuneFete": "No festivals listed yet.",
     "infos": "Practical information",
-    "chargement": "Loading the place…"
+    "chargement": "Loading the place…",
+    "galerie": "More photos"
   },
   "carte": {
     "titre": "Map of Togo",
@@ -130,6 +132,26 @@
     "trop": "Too many messages sent. Please try again later.",
     "erreur": "Something went wrong. Please try again in a moment.",
     "fermer": "Close"
+  },
+    "credits": {
+    "titre": "Photo credits",
+    "intro": "The photographs on this site are published under a free licence or with their authors’ permission. Each image is shown with its author, licence and source.",
+    "auteur": "Author",
+    "licence": "Licence",
+    "source": "Source",
+    "date": "Date taken",
+    "voirSource": "View the original page",
+    "modifications": "Changes",
+    "aucune": "No photo has been published yet.",
+    "chargement": "Loading credits…"
+  },
+  "categoriesPhoto": {
+    "nature": "Nature",
+    "ville": "City",
+    "culturel": "Cultural site",
+    "marche": "Market",
+    "gastronomie": "Food",
+    "fete": "Festivals and traditions"
   },
   "categoriesLieu": {
     "nature": "Nature",

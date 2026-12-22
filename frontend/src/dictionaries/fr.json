@@ -10,7 +10,8 @@
   "footer": {
     "texte": "Explorer le Togo, lieu par lieu. Les contenus marqués « À valider » sont en cours de vérification avec des sources locales.",
     "carte": "Fond de carte © contributeurs OpenStreetMap.",
-    "confidentialite": "Confidentialité et mentions légales"
+    "confidentialite": "Confidentialité et mentions légales",
+    "credits": "Crédits photos"
   },
   "meta": {
     "description": "Explorez le paysage et la culture du Togo, lieu par lieu."
@@ -62,7 +63,8 @@
     "fetes": "Fêtes liées",
     "aucuneFete": "Aucune fête renseignée pour l’instant.",
     "infos": "Infos pratiques",
-    "chargement": "Chargement du lieu…"
+    "chargement": "Chargement du lieu…",
+    "galerie": "Plus de photos"
   },
   "carte": {
     "titre": "Carte du Togo",
@@ -130,6 +132,26 @@
     "trop": "Trop de messages envoyés. Réessayez plus tard.",
     "erreur": "Une erreur est survenue. Réessayez dans un instant.",
     "fermer": "Fermer"
+  },
+    "credits": {
+    "titre": "Crédits photos",
+    "intro": "Les photographies de ce site sont publiées sous licence libre ou avec l’autorisation de leurs auteurs. Chaque image est présentée avec son auteur, sa licence et sa source.",
+    "auteur": "Auteur",
+    "licence": "Licence",
+    "source": "Source",
+    "date": "Date de prise de vue",
+    "voirSource": "Voir la page d’origine",
+    "modifications": "Modifications",
+    "aucune": "Aucune photo n’est encore publiée.",
+    "chargement": "Chargement des crédits…"
+  },
+  "categoriesPhoto": {
+    "nature": "Nature",
+    "ville": "Ville",
+    "culturel": "Site culturel",
+    "marche": "Marché",
+    "gastronomie": "Gastronomie",
+    "fete": "Fête et traditions"
   },
   "categoriesLieu": {
     "nature": "Nature",

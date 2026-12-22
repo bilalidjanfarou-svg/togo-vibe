@@ -14,7 +14,7 @@ async function Fiche({ params }) {
   if (!lieu) {
     notFound();
   }
-
+    const galerie = (lieu.photos ?? []).filter((photo) => photo.fichier !== lieu.image);
   return (
     <>
       <div className="mt-4 flex flex-wrap items-center gap-3">
@@ -53,6 +53,27 @@ async function Fiche({ params }) {
         </figure>
       )}
 
+            {galerie.length > 0 && (
+        <section className="mt-6" aria-labelledby="titre-galerie">
+          <h2 id="titre-galerie" className="text-2xl font-semibold text-[#0F3D2E]">
+            {t.fiche.galerie}
+          </h2>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            {galerie.map((photo) => (
+              <figure key={photo.id}>
+                <img
+                  src={photo.fichier}
+                  alt={photo.texte_alternatif}
+                  loading="lazy"
+                  className="h-48 w-full rounded-xl object-cover"
+                />
+                <figcaption className="mt-1 text-xs text-[#4F5A54]">{photo.credit}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
+      
       <h2 className="mt-10 text-2xl font-semibold text-[#0F3D2E]">{t.fiche.paysage}</h2>
       <p className="mt-2">{lieu.description_paysage || t.commun.aVenir}</p>
       <BlocSignalement chemin={`/lieux/${slug}`} />
