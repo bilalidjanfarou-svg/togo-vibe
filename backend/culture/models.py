@@ -1,4 +1,6 @@
 from django.db import models
+from django.conf import settings
+from django.core.exceptions import ValidationError
 
 
 class Region(models.Model):
@@ -188,3 +190,139 @@ class Signalement(models.Model):
 
     def __str__(self):
         return f'{self.page} ({self.get_statut_display()})'
+
+    LICENCES_URLS = {
+    'cc0': 'https://creativecommons.org/publicdomain/zero/1.0/',
+    'cc-by-2.0': 'https://creativecommons.org/licenses/by/2.0/',
+    'cc-by-3.0': 'https://creativecommons.org/licenses/by/3.0/',
+    'cc-by-4.0': 'https://creativecommons.org/licenses/by/4.0/',
+    'cc-by-sa-3.0': 'https://creativecommons.org/licenses/by-sa/3.0/',
+    'cc-by-sa-4.0': 'https://creativecommons.org/licenses/by-sa/4.0/',
+}
+
+
+class PhotoQuerySet(models.QuerySet):
+    def publiees(self):
+        return self.filter(statut='verifiee').exclude(fichier='')
+
+
+class Photo(models.Model):
+    class Categorie(models.TextChoices):
+        NATURE = 'nature', 'Nature'
+        VILLE = 'ville', 'Ville'
+        CULTUREL = 'culturel', 'Site culturel'
+        MARCHE = 'marche', 'Marché'
+        GASTRONOMIE = 'gastronomie', 'Gastronomie'
+        FETE = 'fete', 'Fête et traditions'
+
+    class Licence(models.TextChoices):
+        CC0 = 'cc0', 'CC0 (domaine public)'
+        DOMAINE_PUBLIC = 'pd', 'Domaine public'
+        CC_BY_2 = 'cc-by-2.0', 'CC BY 2.0'
+        CC_BY_3 = 'cc-by-3.0', 'CC BY 3.0'
+        CC_BY_4 = 'cc-by-4.0', 'CC BY 4.0'
+        CC_BY_SA_3 = 'cc-by-sa-3.0', 'CC BY-SA 3.0'
+        CC_BY_SA_4 = 'cc-by-sa-4.0', 'CC BY-SA 4.0'
+        PERSONNELLE = 'personnelle', 'Photo personnelle'
+        AUTORISATION = 'autorisation', 'Autorisation écrite'
+
+    class Statut(models.TextChoices):
+        A_VERIFIER = 'a_verifier', 'À vérifier'
+        VERIFIEE = 'verifiee', 'Vérifiée'
+        REFUSEE = 'refusee', 'Refusée'
+
+    lieu = models.ForeignKey(Lieu, on_delete=models.PROTECT, related_name='photos')
+    categorie = models.CharField(max_length=20, choices=Categorie.choices, blank=True)
+    titre = models.CharField(max_length=200)
+    titre_en = models.CharField(max_length=200, blank=True)
+    principale = models.BooleanField(default=False)
+    ordre = models.PositiveSmallIntegerField(default=0)
+
+    fichier = models.ImageField(upload_to='mediatheque/', blank=True)
+    largeur = models.PositiveIntegerField(null=True, blank=True, editable=False)
+    hauteur = models.PositiveIntegerField(null=True, blank=True, editable=False)
+    texte_alternatif = models.CharField(max_length=250, blank=True)
+    texte_alternatif_en = models.CharField(max_length=250, blank=True)
+
+    auteur = models.CharField(max_length=200, blank=True)
+    licence = models.CharField(max_length=20, choices=Licence.choices, blank=True)
+    source_nom = models.CharField(max_length=100, blank=True)
+    source_url = models.URLField(max_length=500, blank=True)
+    date_prise_vue = models.DateField(null=True, blank=True)
+    modifications = models.CharField(
+        max_length=200, blank=True,
+        help_text='Ex. : recadrée. À indiquer si le fichier a été modifié.',
+    )
+
+    statut = models.CharField(max_length=20, choices=Statut.choices, default=Statut.A_VERIFIER)
+    notes_verification = models.TextField(blank=True)
+    date_verification = models.DateField(null=True, blank=True)
+    verifiee_par = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, blank=True,
+        on_delete=models.SET_NULL, related_name='+', editable=False,
+    )
+    cree_le = models.DateTimeField(auto_now_add=True)
+
+    objects = PhotoQuerySet.as_manager()
+
+    class Meta:
+        ordering = ['lieu__region__nom', 'lieu__nom', 'ordre', 'id']
+        verbose_name = 'photo'
+        verbose_name_plural = 'photos (médiathèque)'
+        constraints = [
+            models.UniqueConstraint(
+                fields=['lieu'],
+                condition=models.Q(principale=True),
+                name='une_photo_principale_par_lieu',
+            ),
+        ]
+
+    def __str__(self):
+        return f'{self.titre} ({self.lieu})'
+
+    @property
+    def region(self):
+        return self.lieu.region
+
+    @property
+    def licence_url(self):
+        return LICENCES_URLS.get(self.licence, '')
+
+    @property
+    def licence_et_source(self):
+        elements = [self.get_licence_display() if self.licence else '', self.source_nom]
+        return ', '.join(e for e in elements if e)
+
+    @property
+    def credit(self):
+        return ', '.join(e for e in [self.auteur, self.licence_et_source] if e)
+
+    def clean(self):
+        if self.statut == self.Statut.VERIFIEE:
+            manquants = []
+            if not self.fichier:
+                manquants.append('le fichier image')
+            if not self.auteur:
+                manquants.append('l’auteur')
+            if not self.licence:
+                manquants.append('la licence')
+            if self.licence and self.licence != self.Licence.PERSONNELLE and not self.source_url:
+                manquants.append('l’adresse de la source')
+            if not self.texte_alternatif:
+                manquants.append('le texte alternatif')
+            if manquants:
+                raise ValidationError(
+                    'Pour marquer cette photo comme vérifiée, renseignez : '
+                    + ', '.join(manquants) + '.'
+                )
+
+    def save(self, *args, **kwargs):
+        if not self.categorie and self.lieu_id:
+            self.categorie = self.lieu.categorie
+        if self.fichier and (not self.largeur or not self.hauteur):
+            try:
+                self.largeur = self.fichier.width
+                self.hauteur = self.fichier.height
+            except (OSError, ValueError):
+                pass
+        super().save(*args, **kwargs)
