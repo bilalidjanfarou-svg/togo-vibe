@@ -1,11 +1,16 @@
+from django.db.models import Prefetch
 from rest_framework import generics, status, viewsets
 from rest_framework.response import Response
 from rest_framework.throttling import ScopedRateThrottle
-from .models import Region, Lieu, Pratique, Fete, Expression, Plat, PointEntree, Signalement
+from rest_framework.views import APIView
+from .models import (
+    Region, Lieu, Pratique, Fete, Expression, Plat, PointEntree, Signalement, Photo,
+)
 from .serializers import (
     RegionSerializer, LieuSerializer, LieuDetailSerializer,
     PratiqueSerializer, FeteSerializer, ExpressionSerializer, PlatSerializer,
     PointEntreeSerializer, PointEntreeDetailSerializer, SignalementCreateSerializer,
+    PhotoSerializer, photos_publiees,
 )
 
 
@@ -16,7 +21,7 @@ class RegionViewSet(viewsets.ReadOnlyModelViewSet):
 
 
 class LieuViewSet(viewsets.ReadOnlyModelViewSet):
-    queryset = Lieu.objects.select_related('region')
+    queryset = Lieu.objects.select_related('region').prefetch_related('photos')
     lookup_field = 'slug'
     filterset_fields = ['region__slug', 'categorie']
     search_fields = ['nom', 'description_paysage']
@@ -54,9 +59,10 @@ class PlatViewSet(viewsets.ReadOnlyModelViewSet):
     filterset_fields = ['region__slug']
     search_fields = ['nom']
 
+
 class PointEntreeViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = PointEntree.objects.prefetch_related(
-        'pratiques', 'expressions', 'lieux_proches__region'
+        'pratiques', 'expressions', 'lieux_proches__region', 'lieux_proches__photos'
     )
     lookup_field = 'slug'
     filterset_fields = ['type']
@@ -65,6 +71,47 @@ class PointEntreeViewSet(viewsets.ReadOnlyModelViewSet):
         if self.action == 'retrieve':
             return PointEntreeDetailSerializer
         return PointEntreeSerializer
+
+
+class PhotoViewSet(viewsets.ReadOnlyModelViewSet):
+    queryset = Photo.objects.publiees().select_related('lieu', 'lieu__region')
+    serializer_class = PhotoSerializer
+    filterset_fields = ['lieu__slug', 'lieu__region__slug', 'categorie', 'principale']
+    search_fields = ['titre', 'lieu__nom', 'auteur']
+
+
+class MediathequeView(APIView):
+    """Les photos publiées, rangées par région, puis par destination."""
+
+    def get(self, request):
+        anglais = request.query_params.get('lang') == 'en'
+        contexte = {'request': request}
+        regions = Region.objects.prefetch_related(
+            Prefetch('lieux', queryset=Lieu.objects.prefetch_related('photos'))
+        )
+
+        resultat = []
+        for region in regions:
+            destinations = []
+            for lieu in region.lieux.all():
+                photos = photos_publiees(lieu)
+                if not photos:
+                    continue
+                destinations.append({
+                    'slug': lieu.slug,
+                    'nom': lieu.nom_en if anglais and lieu.nom_en else lieu.nom,
+                    'categorie': lieu.categorie,
+                    'photos': PhotoSerializer(photos, many=True, context=contexte).data,
+                })
+            if destinations:
+                resultat.append({
+                    'slug': region.slug,
+                    'nom': region.nom_en if anglais and region.nom_en else region.nom,
+                    'destinations': destinations,
+                })
+        return Response(resultat)
+
+
 class SignalementCreateView(generics.CreateAPIView):
     queryset = Signalement.objects.none()
     serializer_class = SignalementCreateSerializer

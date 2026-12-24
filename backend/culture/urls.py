@@ -10,7 +10,9 @@ router.register('fetes', views.FeteViewSet)
 router.register('expressions', views.ExpressionViewSet)
 router.register('plats', views.PlatViewSet)
 router.register('points-entree', views.PointEntreeViewSet)
+router.register('photos', views.PhotoViewSet)
 
 urlpatterns = router.urls + [
     path('signalements/', views.SignalementCreateView.as_view()),
+    path('mediatheque/', views.MediathequeView.as_view()),
 ]
