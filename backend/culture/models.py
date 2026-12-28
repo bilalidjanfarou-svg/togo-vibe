@@ -201,6 +201,16 @@ class Signalement(models.Model):
 }
 
 
+
+LICENCES_URLS = {
+    'cc0': 'https://creativecommons.org/publicdomain/zero/1.0/',
+    'cc-by-2.0': 'https://creativecommons.org/licenses/by/2.0/',
+    'cc-by-3.0': 'https://creativecommons.org/licenses/by/3.0/',
+    'cc-by-4.0': 'https://creativecommons.org/licenses/by/4.0/',
+    'cc-by-sa-3.0': 'https://creativecommons.org/licenses/by-sa/3.0/',
+    'cc-by-sa-4.0': 'https://creativecommons.org/licenses/by-sa/4.0/',
+}
+
 class PhotoQuerySet(models.QuerySet):
     def publiees(self):
         return self.filter(statut='verifiee').exclude(fichier='')
