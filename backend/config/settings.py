@@ -170,12 +170,16 @@ MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
 
-# Email
-# https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
-
+# Aucun e-mail n'est envoyé par le site pour l'instant.
+# En développement, les e-mails s'affichent dans le terminal.
+# En production, ils sont simplement ignorés (backend « dummy »).
 MAILERS = {
     'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
+        'BACKEND': (
+            'django.core.mail.backends.console.EmailBackend'
+            if DEBUG
+            else 'django.core.mail.backends.dummy.EmailBackend'
+        ),
     },
 }
 
