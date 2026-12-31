@@ -160,28 +160,29 @@ if BUCKET:
             'file_overwrite': False,
         },
     }
-elif not DEBUG:
-    import warnings
-    warnings.warn(
-        'Aucun stockage externe configuré : les photos envoyées seront perdues '
-        'à chaque redéploiement.'
-    )
-MEDIA_URL = '/media/'
-MEDIA_ROOT = BASE_DIR / 'media'
-
-
 # Aucun e-mail n'est envoyé par le site pour l'instant.
-# En développement, les e-mails s'affichent dans le terminal.
-# En production, ils sont simplement ignorés (backend « dummy »).
-MAILERS = {
-    'default': {
-        'BACKEND': (
-            'django.core.mail.backends.console.EmailBackend'
-            if DEBUG
-            else 'django.core.mail.backends.dummy.EmailBackend'
-        ),
-    },
-}
+# En développement : les e-mails s'affichent dans le terminal.
+# En production : Django exige un vrai backend (SMTP), configuré par variables
+# d'environnement. Tant qu'aucun service n'est branché, rien n'est envoyé.
+if DEBUG:
+    MAILERS = {
+        'default': {'BACKEND': 'django.core.mail.backends.console.EmailBackend'},
+    }
+else:
+    _options_mail = {
+        'host': config('EMAIL_HOST', default='localhost'),
+        'use_tls': config('EMAIL_USE_TLS', default=True, cast=bool),
+    }
+    if config('EMAIL_HOST_USER', default=''):
+        _options_mail['username'] = config('EMAIL_HOST_USER')
+        _options_mail['password'] = config('EMAIL_HOST_PASSWORD', default='')
+
+    MAILERS = {
+        'default': {
+            'BACKEND': 'django.core.mail.backends.smtp.EmailBackend',
+            'OPTIONS': _options_mail,
+        },
+    }
 
 REST_FRAMEWORK = {
     'DEFAULT_PERMISSION_CLASSES': ['rest_framework.permissions.AllowAny'],
